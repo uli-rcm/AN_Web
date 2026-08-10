@@ -9,6 +9,8 @@ description: "Lorem ipsum dolor sit amet"
 
 En muchas ocasiones, los datos con los que se inician los cálculos contienen un cierto error, debido a que se han obtenido mediante la medida experimental de una determinada magnitud física.
 
+Linea de prueba.
+
 ![Medición](/course-images/analisis-numerico/tema-1/1/medicion.jpg)
 ### Error de truncamiento
 
