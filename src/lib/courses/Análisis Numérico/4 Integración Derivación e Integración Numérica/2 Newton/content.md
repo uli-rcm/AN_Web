@@ -1,0 +1,145 @@
+---
+number: 2
+title: Newton
+description: Lorem ipsum dolor sit amet
+---
+## Introducción
+
+Para desarrollar los métodos básicos de interpolación se parte de una función continua y diferenciable en el intervalo $x_0 \leq x \leq x_n$, de la cual sólo se conocen algunos puntos tabulados como los que se muestran en la siguiente tabla:
+
+| $x$ | $y=f(x)$ |
+| :---: | :---: |
+| $x_0$ | $y_0$ |
+| $x_1$ | $y_1$ |
+| $x_2$ | $y_2$ |
+| $\vdots$ | $\vdots$ |
+| $x_n$ | $y_n$ |
+
+Un caso de especial interés ocurre cuando los datos están equiespaciados y en orden ascendente; en este caso las variables independientes asumen los valores de:
+
+$$
+\begin{split}
+x_1 &= x_0 + h \\
+x_2 &= x_1 + h = x_0 + 2h \\
+x_3 &= x_2 + h = x_0 + 3h \\
+&\ \ \vdots \\
+x_k &= x_{k-1} + h = x_0 + kh \\
+&\ \ \vdots \\
+x_n &= x_{n-1} + h = x_0 + nh
+\end{split}
+$$
+
+donde $h$ es el **intervalo**, **tamaño de paso** o **incremento** entre esos datos.
+
+Precisamente, la interpolación de Newton es un método que permite aproximar funciones tabuladas con incremento constante. Cabe mencionar que el método presentado en esta sección es más restrictivo que el de Lagrange porque requiere incremento constante y por ende datos ordenados.
+
+## Diferencias hacia adelante o diferencias finitas
+
+### Primeras diferencias hacia adelante
+Las primeras diferencias hacia adelante se definen como:
+
+$$
+\Delta y_i = y_{i+1} - y_i, \quad i=0,1,2,\dots
+$$
+
+donde $\Delta$ es el operador diferencia.
+
+### Segundas diferencias hacia adelante
+Las segundas diferencias hacia adelante se definen como:
+
+$$
+\Delta^2 y_i = \Delta y_{i+1} - \Delta y_i, \quad i=0,1,2,\dots
+$$
+
+### k-ésimas diferencias hacia adelante
+Las $k$-ésimas diferencias hacia adelante se definen como:
+
+$$
+\Delta^k y_i = \Delta^{k-1} y_{i+1} - \Delta^{k-1} y_i, \quad i=0,1,2,\dots
+$$
+
+Como se aprecia, la diferencia de orden $k$ se obtiene a partir de las diferencias de orden $k-1$.
+
+### Tabla de diferencias
+Los resultados de calcular las diferencias se pueden colocar en una tabla, como la siguiente:
+
+| $i$ | $x$ | $y=f(x)$ | $\Delta y_i$ | $\Delta^2 y_i$ | $\Delta^3 y_i$ | $\Delta^4 y_i$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | $x_0$ | $y_0$ | $\Delta y_0$ | $\Delta^2 y_0$ | $\Delta^3 y_0$ | $\Delta^4 y_0$ |
+| 1 | $x_1$ | $y_1$ | $\Delta y_1$ | $\Delta^2 y_1$ | $\Delta^3 y_1$ | |
+| 2 | $x_2$ | $y_2$ | $\Delta y_2$ | $\Delta^2 y_2$ | | |
+| 3 | $x_3$ | $y_3$ | $\Delta y_3$ | | | |
+| 4 | $x_4$ | $y_4$ | | | | |
+
+### Relación entre polinomios y diferencias
+Si todas las **$j$-ésimas** diferencias de los puntos de una función tabulada con espaciamientos constantes son **iguales**, entonces dichos datos corresponden a un **polinomio de grado $j$**.
+
+Cuando las diferencias de una función tabulada no se hacen constantes en ningún momento, pero en la **$j$-ésima** etapa son muy semejantes, se puede utilizar un polinomio de grado $j$ como aproximación.
+
+## Interpolación de Newton
+
+De los valores de la tabla de valores de $x$:
+
+$$
+x_k = x_0 + kh
+$$
+
+Se puede despejar a $x_k$, la cual puede ser un valor simbólico $x$:
+
+$$
+k = \frac{x_k - x_0}{h} = \frac{x - x_0}{h}
+$$
+
+La expresión de la interpolación de Newton es:
+
+$$
+y_k = y_0 + 
+\begin{pmatrix}
+k \\
+1
+\end{pmatrix}
+\Delta y_0
++
+\begin{pmatrix}
+k \\
+2
+\end{pmatrix}
+\Delta^2 y_0
++
+\begin{pmatrix}
+k \\
+3
+\end{pmatrix}
+\Delta^3 y_0
++
+\dots
++
+\begin{pmatrix}
+k \\
+j
+\end{pmatrix}
+\Delta^j y_0
+$$
+
+donde $\begin{pmatrix} k \\ i \end{pmatrix}$ son las combinaciones de $k$ en $i$, las cuales se definen como:
+
+$$
+\begin{pmatrix}
+k \\
+i
+\end{pmatrix}
+=
+\frac{k!}{i!(k-i)!}
+=
+\frac{k(k-1)(k-2)(k-3)\dots(k-i+1)}{i!}
+$$
+
+Cuando se desea obtener la interpolación entre dos puntos de $f(x)$ no es indispensable obtener el polinomio en función de $x$. Basta con calcular el valor de $k$ con la expresión $k = \frac{x - x_0}{h}$ al sustituir el valor deseado de $x$.
+
+Al sustituir el valor de $k$ con $x$ simbólica se obtiene un polinomio en $x$, de grado $j$:
+
+$$
+y=b_jx^j + b_{j-1}x^{j-1} + \dots + b_2x^2 + b_1 x + b_0
+$$
+
+Al polinomio obtenido mediante este método se le denomina **polinomio de Newton con espaciamientos constantes**.

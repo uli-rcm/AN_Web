@@ -1,0 +1,113 @@
+:root
+{
+	--mag: #FE00FF;
+	--lightBlue: #00B1F6;
+	--lightBlue: #DDEFF6;
+	--darkBlue: #006B9A;
+
+	--bg: #FAFAFA;
+	--bg1: #F7F7F7;
+	--bg2: #F0F0F0;
+	--bg3: #E8E8E8;
+
+	--fg: #050505;
+	--fg: #313131;
+	--fg2: #414141;
+	--fg3: #626262;
+		
+	--gr: #BBB;
+	--gr1: #CCC;
+	--gr2: #DDD;
+	--gr3: #EEE;
+
+	--shadow: #4442;
+
+	@media (prefers-color-scheme: dark)
+	{
+		--lightBlue: #050505;
+		--darkBlue: #006B9A;
+
+		--fg: #FAFAFA;
+		--fg1: #F7F7F7;
+		--fg2: #F0F0F0;
+		--fg3: #E8E8E8;
+		
+		--gr: #CCC;
+		--gr1: #BBB;
+		--gr2: #AAA;
+		--gr3: #999;
+
+		--bg: #0F0F0F;
+		--bg1: #313131;
+		--bg2: #414141;
+		--bg3: #626262;
+
+		--shadow: black;
+	}
+
+	--pad: 2em;
+}
+
+@mag: var(--mag);
+@lightBlue: var(--lightBlue);
+@darkBlue: var(--darkBlue);
+
+@bg: var(--bg);
+@bg1: var(--bg1);
+@bg2: var(--bg2);
+@bg3: var(--bg3);
+
+@fg: var(--fg);
+@fg1: var(--fg1);
+@fg2: var(--fg2);
+@fg3: var(--fg3);
+
+@gr: var(--gr);
+@gr1: var(--gr1);
+@gr2: var(--gr2);
+@gr3: var(--gr3);
+
+@pad: var(--pad);
+
+.shadow
+{
+	box-shadow: 0 1px 3px var(--shadow);
+}
+
+.card
+{
+	padding: .5em;
+}
+
+.hideScrollbar
+{
+  scrollbar-width: none; 
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  
+  -ms-overflow-style: none; 
+}
+
+.desktop(@props)
+{
+	@media (min-width: 700px)
+	{
+		@props();
+	}
+}
+
+.maxWidth()
+{
+	max-width: 1300px;
+}
+
+:root
+{
+	--pad: .8em;
+
+	.desktop({
+		--pad: 2em;
+	});
+}
