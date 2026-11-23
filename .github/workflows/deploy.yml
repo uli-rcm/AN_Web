@@ -1,5 +1,12 @@
 name: Build and Deploy
 
+#on:
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - '**/*.md'
+#      - '**/*.mdx'
 on:
   push:
     branches:
@@ -7,6 +14,13 @@ on:
     paths:
       - '**/*.md'
       - '**/*.mdx'
+      - 'src/**'
+      - 'static/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'svelte.config.js'
+      - 'vite.config.ts'
+  workflow_dispatch:
 
 permissions:
   contents: read
