@@ -1,99 +1,126 @@
 ---
 number: 5
-title: Solución numérica de una EDP hiperbólica
-description: Lorem ipsum dolor sit amet
+title: "Solución numérica de una EDP hiperbólica (teoría)"
+description: "Ecuaciones hiperbólicas y su solución numérica con diferencias finitas."
 ---
-## EDPs Hiperbólicas y la Ecuación de Onda
+## EDP hiperbólicas
 
-Las ecuaciones diferenciales parciales (EDP) hiperbólicas ($B^2 - 4AC > 0$) describen problemas transitorios de propagación donde la información viaja a una velocidad finita a través del dominio. A diferencia de las ecuaciones parabólicas, que disipan y suavizan las perturbaciones con el tiempo, los sistemas hiperbólicos conservan la energía, lo que da lugar a **soluciones oscilatorias, frentes de onda y transporte**.
+- La clase final de EDP, la categoría hiperbólica ($B^2-4AC > 0$), también tiene que ver con problemas de propagación.
 
-El modelo hiperbólico fundamental es la **Ecuación de Onda unidimensional**, que describe la vibración de una cuerda tensa o la propagación de ondas acústicas:
+- Sin embargo, una importante diferencia manifestada por la ecuación de onda **$\frac{\partial^2 u}{\partial t^2} = \alpha^2\frac{\partial^2 u}{\partial x^2}$**, es que la incógnita se caracteriza por una segunda derivada con respecto al tiempo. En consecuencia, la solución oscila.
 
-$$
-\frac{\partial^2 u(x,t)}{\partial t^2} - \alpha^2 \frac{\partial^2 u(x,t)}{\partial x^2} = 0, \quad 0 < x < l, \quad t > 0
-$$
+## Solución de una EDP hiperbólica
 
-Donde $\alpha$ representa la velocidad de propagación de la onda. El sistema está acotado por las siguientes condiciones restrictivas:
-
-* **Condiciones de Frontera (Extremos fijos):**
-  $$
-  u(0,t) = u(l,t) = 0, \quad t > 0
-  $$
-* **Condiciones Iniciales (Posición y velocidad de partida):**
-  Al ser una ecuación de segundo orden en el tiempo, requiere dos condiciones en el instante $t = 0$:
-  1. Perfil de desplazamiento inicial: $u(x,0) = f(x)$
-  2. Perfil de velocidad inicial: $\frac{\partial u(x,0)}{\partial t} = g(x)$
-
----
-
-## Discretización del Plano Espacio-Tiempo
-
-Para aplicar el método de diferencias finitas, el plano continuo $(x, t)$ se discretiza mediante una malla uniforme:
-
-* El eje espacial se divide en pasos de longitud $h = \frac{l}{n}$.
-* El eje temporal progresa en pasos fijos de tamaño $k$ ($\Delta t$).
-* Cada nodo se identifica como $(x_i, t_j) = (ih, jk)$ para $i = 0, 1, \dots, n$ y $j = 0, 1, \dots$
-
-
-
-Para aproximar las segundas derivadas parciales de la ecuación continua, se emplean **fórmulas de diferencias finitas centrales de segundo orden** ($\mathcal{O}(h^2)$ y $\mathcal{O}(k^2)$):
+En esta sección estudiaremos la solución numérica para la ecuación de onda, que es un ejemplo de una ecuación diferencial parcial hiperbólica, la cual está dada por:
 
 $$
-\frac{\partial^2 u(x,t)}{\partial x^2} \approx \frac{u(x_{i-1},t_j) - 2u(x_i,t_j) + u(x_{i+1},t_j)}{h^2}
+\frac{\partial^2 u(x,t)}{\partial t^2} - \alpha^2 \frac{\partial^2 u(x,t)}{\partial x^2} = 0,
+$$
+
+sujeta a las condiciones de frontera
+
+$$
+u(0,t) = u(\ell,t) = 0, \quad t>0,
+$$
+
+y a las condiciones iniciales
+
+$$
+u(x,0) = f(x), \quad \text{y} \quad \frac{\partial u}{\partial t}(x,0)=g(x), \quad \text{para} \quad \quad 0\leq x \leq \ell,
+$$
+
+donde $\alpha$ es una constante.
+
+Para establecer el método de diferencias finitas, se selecciona un entero $n > 0$ y el tamaño de paso de tiempo $k > 0$. Con $h=\frac{\ell}{n}$, los puntos de red $(x_i,t_j)$ son:
+
+$$
+x_i=ih, \quad \text{y} \quad t_j=jk,
+$$
+
+para cada $i=0,1,\dots,n$ y $j=0,1,\dots$  
+El método de diferencias finitas se obtiene al aproximar las segundas derivadas parciales con polinomios de segundo grado centrados en el punto $(x_i,t_j)$.
+
+$$
+\frac{\partial^2 u(x,t)}{\partial x^2} \approx \frac{u(x_{i-1},t_j)-2u(x_i,t_j)+u(x_{i+1},t_j)}{h^2}.
 $$
 
 $$
-\frac{\partial^2 u(x,t)}{\partial t^2} \approx \frac{u(x_i,t_{j-1}) - 2u(x_i,t_j) + u(x_i,t_{j+1})}{k^2}
+\frac{\partial^2 u(x,t)}{\partial t^2} \approx \frac{u(x_i,t_{j-1})-2u(x_i,t_j)+u(x_i,t_{j+1})}{k^2}.
 $$
 
----
+![Solución de una EDP hiperbólica](/course-images/analisis-numerico/tema-6/5/Diagrama.png)
 
-## Esquema Numérico Explícito y su Molécula Computacional
-
-Al sustituir las aproximaciones de diferencias centrales en la ecuación de onda original, se obtiene el siguiente modelo algebraico:
+Sustituyendo en la ecuación en derivadas parciales se obtiene:
 
 $$
-\frac{u(x_i,t_{j-1}) - 2u(x_i,t_j) + u(x_i,t_{j+1})}{k^2} - \alpha^2 \left[ \frac{u(x_{i-1},t_j) - 2u(x_i,t_j) + u(x_{i+1},t_j)}{h^2} \right] = 0
+\begin{split}
+    &\frac{u(x_i,t_{j-1})-2u(x_i,t_j)+u(x_i,t_{j+1})}{k^2} \\
+    &- \alpha^2 \frac{u(x_{i-1},t_j)-2u(x_i,t_j)+u(x_{i+1},t_j)}{h^2} = 0.
+    \end{split}
 $$
 
-Despejando el término del estado futuro $u(x_i,t_{j+1})$ y agrupando términos bajo el parámetro adimensional de emallado $\lambda = \frac{\alpha k}{h}$, se establece la relación de recurrencia explícita:
+Al despejar $u(x_i,t_{j+1})$ se obtiene:
 
 $$
-u(x_i,t_{j+1}) = 2(1 - \lambda^2)u(x_i,t_j) + \lambda^2 \left[ u(x_{i-1},t_j) + u(x_{i+1},t_j) \right] - u(x_i,t_{j-1})
+\begin{split}
+    u(x_i,t_{j+1})
+    &=
+    2 \left[ 1 - \frac{\alpha^2k^2}{h^2} \right] u(x_i,t_j)\\
+    &+
+    \frac{\alpha^2k^2}{h^2} \left[ u(x_{i-1},t_j) + u(x_{i+1},t_j) \right]
+    -
+    u(x_i,t_{j-1}).
+    \end{split}
 $$
 
-
-
-Esta **molécula computacional** (conocida comúnmente como esquema *Leapfrog*) acopla tres niveles temporales distintos: para calcular el estado futuro en el nivel $j+1$, el algoritmo requiere la información del paso actual ($j$) y el paso inmediatamente anterior ($j-1$).
-
----
-
-## El Problema del Primer Paso j = 0
-
-Al intentar calcular el primer paso temporal del sistema ($j = 0 \rightarrow t_1$), la ecuación de recurrencia exige conocer el término $u(x_i, t_{-1})$, el cual no pertenece al dominio físico por ser un tiempo negativo:
+El único problema es que cuando $j=0$ el último término no se conoce, es decir, que se necesitaría $u(x_i,t_{-1})$. Sin embargo, la primera iteración completa se puede determinar a partir de las condiciones iniciales, al aproximar la primera derivada parcial con respecto al tiempo.
 
 $$
-u(x_i,t_1) = 2(1 - \lambda^2)u(x_i,t_0) + \lambda^2 \left[ u(x_{i-1},t_0) + u(x_{i+1},t_0) \right] - u(x_i,t_{-1})
+\left.\frac{\partial u}{\partial t}\right|_{(x_i,0)}
+    \approx
+    \frac{u(x_i,t_1) - u(x_i,t_0)}{k}.
 $$
 
-Para arrancar el algoritmo sin perder el orden de precisión global, se utiliza la condición inicial de velocidad $g(x)$. Si se aproxima mediante una diferencia progresiva simple de primer orden:
-
 $$
-\frac{\partial u(x_i,0)}{\partial t} \approx \frac{u(x_i,t_1) - u(x_i,t_0)}{k} = g(x_i) \implies u(x_i,t_1) = f(x_i) + k g(x_i)
-$$
-
-> **Nota de optimización:** Aunque la fórmula anterior permite iniciar las iteraciones, introduce un error local de orden $\mathcal{O}(k)$ que degrada la precisión del esquema de segundo orden. En implementaciones avanzadas de ingeniería, se prefiere usar una diferencia temporal central ficticia para $t_0$, combinándola con la EDO para sustituir formalmente el término fantasma $u(x_i, t_{-1})$.
-
----
-
-## Criterio de Estabilidad de Courant-Friedrichs-Lewy (CFL)
-
-Debido al carácter explícito del esquema hiperbólico, el tamaño del paso temporal $k$ está severamente limitado por el tamaño del paso espacial $h$ a través de la **Condición CFL**. El método numérico es algebraicamente estable si y sólo si:
-
-$$
-\lambda = \frac{\alpha k}{h} \leq 1 \implies k \leq \frac{h}{\alpha}
+g(x_i)
+    \approx
+    \frac{u(x_i,t_1) - f(x_i)}{k}.
 $$
 
+Al despejar a $u(x_i,t_1)$ se obtiene la expresión que permite realizar la primera iteración:
 
+$$
+\boxed{ u(x_i,t_1) = f(x_i) + kg(x_i) }.
+$$
 
-Físicamente, la condición CFL establece que el **dominio de dependencia numérico** del esquema de diferencias finitas debe contener por completo al **dominio de dependencia físico** de la ecuación diferencial diferencial. En otras palabras, la velocidad máxima a la que se transmite la información en la cuadrícula numérica ($h/k$) debe ser igual o mayor que la velocidad física real de la onda ($\alpha$); de lo contrario, el algoritmo omitirá información crucial del frente de onda, provocando una divergencia numérica catastrófica.
+**Condición de estabilidad**
+
+Si se define $\lambda = \frac{\alpha k}{h}$, entonces el método será estable si y solo si:
+
+$$
+\lambda \leq 1.
+$$
+
+### Primer paso de segundo orden
+
+La aproximación anterior tiene un error de orden $O(k)$, mientras que el resto del método es de orden $O(h^2 + k^2)$. Si $f$ tiene segunda derivada, se puede usar el desarrollo de Taylor
+
+$$
+u(x_i,t_1) = u(x_i,0) + k\frac{\partial u}{\partial t}(x_i,0) + \frac{k^2}{2}\frac{\partial^2 u}{\partial t^2}(x_i,0) + O(k^3),
+$$
+
+junto con $\frac{\partial^2 u}{\partial t^2}(x,0) = \alpha^2 \frac{\partial^2 u}{\partial x^2}(x,0) = \alpha^2 f''(x)$. Al aproximar $f''(x_i)$ con diferencias centrales se obtiene [2, cap. 12]:
+
+$$
+\boxed{u(x_i,t_1) = (1-\lambda^2) f(x_i) + \frac{\lambda^2}{2}\left[f(x_{i+1}) + f(x_{i-1})\right] + k\,g(x_i)},
+$$
+
+con un error local de orden $O(k^3 + h^2k^2)$.
+
+![Primer paso de segundo orden](/course-images/analisis-numerico/tema-6/5/Diagrama2.png)
+
+## Referencias
+
+1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.
+
+2.  R. L. Burden y J. D. Faires, *Análisis numérico*. 7.<sup>a</sup> ed., Thomson, México, 2002.

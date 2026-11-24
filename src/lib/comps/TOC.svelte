@@ -18,11 +18,11 @@
 </script>
 
 {#snippet Head6(h6: Heading6)}
-	<a class="reset" href="#{h6.slug}">{h6.title}</a>
+	<a class="reset" href="#{h6.slug}">{@html h6.html}</a>
 {/snippet}
 
 {#snippet Head5(h5: Heading5)}
-	<a class="reset" href="#{h5.slug}">{h5.title}</a>
+	<a class="reset" href="#{h5.slug}">{@html h5.html}</a>
 	<ol>
 		{#each h5.subheadings as h6}
 			<li>{@render Head6(h6)}</li>
@@ -31,7 +31,7 @@
 {/snippet}
 
 {#snippet Head4(h4: Heading4)}
-	<a class="reset" href="#{h4.slug}">{h4.title}</a>
+	<a class="reset" href="#{h4.slug}">{@html h4.html}</a>
 	<ol>
 		{#each h4.subheadings as h5}
 			<li>{@render Head5(h5)}</li>
@@ -40,7 +40,7 @@
 {/snippet}
 
 {#snippet Head3(h3: Heading3)}
-	<a class="reset" href="#{h3.slug}">{h3.title}</a>
+	<a class="reset" href="#{h3.slug}">{@html h3.html}</a>
 	<ol>
 		{#each h3.subheadings as h4}
 			<li>{@render Head4(h4)}</li>
@@ -49,7 +49,7 @@
 {/snippet}
 
 {#snippet Head2(h2: Heading2)}
-	<a class="reset" href="#{h2.slug}">{h2.title}</a>
+	<a class="reset" href="#{h2.slug}">{@html h2.html}</a>
 	<ol>
 		{#each h2.subheadings as h3}
 			<li>{@render Head3(h3)}</li>
@@ -58,7 +58,7 @@
 {/snippet}
 
 {#snippet Head1(h1: Heading1)}
-	<a class="reset" href="#{h1.slug}">{h1.title}</a>
+	<a class="reset" href="#{h1.slug}">{@html h1.html}</a>
 	<ol>
 		{#each h1.subheadings as h2}
 			<li>{@render Head2(h2)}</li>

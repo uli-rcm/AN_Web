@@ -4,20 +4,24 @@
 	interface Props
 	{
 		slim?: boolean
+		// Pie centrado y sin el enlace «Acerca de» (página de inicio)
+		centered?: boolean
 	}
 
-	const { slim = false }: Props = $props();
+	const { slim = false, centered = false }: Props = $props();
 </script>
 
 <footer>
-	<div class={["container", { slim }]}>
+	<div class={["container", { slim, centered }]}>
 		<div class="first">
 			<LinkBar />
 			<pre>Ulimaths™, 2026</pre>
 		</div>
-		<div class="last">
-			<a href="/acerca-de">Acerca de</a>
-		</div>
+		{#if !centered}
+			<div class="last">
+				<a href="/acerca-de">Acerca de</a>
+			</div>
+		{/if}
 	</div>
 </footer>
 
@@ -50,6 +54,22 @@
 			&.slim
 			{
 				.maxWidth();
+			}
+
+			&.centered
+			{
+				justify-content: center;
+
+				.first
+				{
+					align-items: center;
+					text-align: center;
+				}
+
+				.first :global(nav ul)
+				{
+					justify-content: center;
+				}
 			}
 		}
 	}

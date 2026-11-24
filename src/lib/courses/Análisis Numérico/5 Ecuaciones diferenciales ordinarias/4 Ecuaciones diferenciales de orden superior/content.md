@@ -1,126 +1,175 @@
 ---
 number: 4
-title: Ecuaciones diferenciales de orden superior
-description: Lorem ipsum dolor sit amet
+title: "Ecuaciones diferenciales de orden n"
+description: "Ecuaciones diferenciales de orden n, existencia y unicidad de soluciones."
 ---
 ## Introducción
 
-Para implementar y comprender con precisión los algoritmos de simulación numérica, es indispensable fundamentar el análisis en la teoría analítica de las ecuaciones diferenciales ordinarias (EDO). Este módulo aborda dos pilares matemáticos esenciales:
+Para mejorar la comprensión de los métodos numéricos, es necesario que el alumno esté familiarizado con la teoría de ecuaciones diferenciales. Por ello, se tienen que presentar los siguientes conceptos:
 
-1. La representación en el espacio de estados de una EDO de orden $n$.
-2. Las condiciones rigurosas de existencia y unicidad de soluciones, las cuales garantizan que los algoritmos numéricos converjan a resultados físicamente válidos.
+- Ecuación diferencial ordinaria de orden $n$.
 
----
+- Existencia y unicidad de soluciones de una ecuación diferencial.
 
-## Ecuación Diferencial de Orden n
+## Ecuación diferencial de orden $n$
 
-### Formulación en el Espacio de Estados
-Cualquier ecuación diferencial ordinaria de orden $n$ (lineal o no lineal) puede estructurarse vectorialmente en un sistema compacto de primer orden mediante la introducción de variables de estado. La formulación general se expresa como:
+Considere la siguiente forma vectorial de un sistema de $n$ ecuaciones diferenciales ordinarias de primer orden (en general no lineal), al que se puede reducir una EDO de orden $n$:
 
 $$
-\dot{\vec{x}} = \vec{f}(t; \vec{x})
+\dot{\vec{x}} = \vec{f}(t;\vec{x})
 $$
 
-Donde:
-* $\dot{\vec{x}} = \frac{\mathrm{d}\vec{x}}{\mathrm{d}t}$ es el vector de derivadas temporales de primer orden.
-* $\vec{x} \in \mathbb{R}^n$ representa el **vector de variables de estado**:
-  $$
-  \vec{x} = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}
-  $$
-* $\vec{f}: \mathbb{R} \times \mathbb{R}^n \rightarrow \mathbb{R}^n$ es un **campo vectorial** acoplado continuo o continuo a tramos:
-  $$
-  \vec{f}(t; \vec{x}) = \begin{bmatrix} f_1(t; \vec{x}) \\ f_2(t; \vec{x}) \\ \vdots \\ f_n(t; \vec{x}) \end{bmatrix}
-  $$
-* $t \in \mathbb{R}$ es la variable independiente. Aunque suele modelar el tiempo en sistemas dinámicos, abstractamente representa cualquier variable escalar de progresión continua.
+donde $\dot{\vec{x}} = \frac{\mathrm{d}\vec{x}}{\mathrm{d}t}$, $\vec{x} \in \mathbb{R}^n$ es el vector de variables de estado, $\vec{f}: \mathbb{R} \times \mathbb{R}^n \rightarrow \mathbb{R}^n$ es un campo vectorial y $t \in \mathbb{R}$ es un escalar. Cabe mencionar que se utiliza la variable $t$ porque las ecuaciones diferenciales permiten modelar fenómenos con dependencia temporal. Sin embargo, no es necesario que, en todos los casos, $t$ se interprete como tiempo.
 
-Expandiendo el campo vectorial de forma explícita, el sistema acoplado se comporta como:
+De forma desarrollada, la representación vectorial es un sistema de $n$ ecuaciones diferenciales de primer orden:
 
 $$
 \begin{split}
-\dot{x}_1 &= f_1(t; x_1, x_2, \dots, x_n) \\
-\dot{x}_2 &= f_2(t; x_1, x_2, \dots, x_n) \\
+\dot{x}_1 &= f_1(t;x_1,x_2,\dots,x_n) \\
+\dot{x}_2 &= f_2(t;x_1,x_2,\dots,x_n) \\
 &\vdots \\
-\dot{x}_n &= f_n(t; x_1, x_2, \dots, x_n)
+\dot{x}_n &= f_n(t;x_1,x_2,\dots,x_n)
 \end{split}
 $$
 
-### Interpretación Geométrica y Planos de Fase
-Geométricamente, una EDO autónoma (donde $\vec{f}$ no depende explícitamente de $t$) se interpreta como un **campo vectorial dinámico** inmerso en un espacio $n$-dimensional. A cada coordenada del espacio geométrico se le asigna un vector que define la dirección y magnitud de la velocidad del sistema en ese instante.
-
-
-
-Para sistemas de segundo orden ($n=2$), este espacio bidimensional se denomina **plano de fase**. Al graficar el campo de vectores en este plano, es posible trazar líneas de flujo continuas conocidas como **trayectorias de estado**. Estas trayectorias permiten predecir cualitativamente la evolución y estabilidad del sistema a partir de cualquier condición inicial sin necesidad de resolver la ecuación analíticamente.
-
-
-
----
-
-## Existencia y Unicidad de Soluciones (Local)
-
-Antes de ejecutar cualquier esquema de integración (como RK4 o Euler), es mandatorio demostrar analíticamente que la solución del problema de valor inicial (PVI) **existe** y es **única**. De lo contrario, los métodos numéricos pueden divergir, oscilar caóticamente o converger a una solución espuria.
-
-### Conceptos Fundamentales
-
-> ### Definición: Continuidad a tramos
-> Una función $\vec{f}(t; \vec{x})$ es continua a tramos respecto a $t$ en un intervalo $J \subset \mathbb{R}$ si, para cualquier subintervalo acotado $J_0 \subset J$, la función es continua en todo punto excepto en un número finito de discontinuidades de salto finito.
-
-> ### Definición: Condición de Lipschitz Local
-> Una función $\vec{f}(t; \vec{x})$ se define como **localmente Lipschitz** en $\vec{x}$ en la vecindad de un punto $\vec{x}_0$, si existen una constante $L > 0$ y un entorno abierto $N(\vec{x}_0, r) = \left\{\vec{x} \in \mathbb{R}^n \mid \|\vec{x} - \vec{x}_0\| < r\right\}$ tales que para cualquier par de puntos $\vec{x}, \vec{y} \in N$ se cumple la desigualdad:
-> $$
-> \|\vec{f}(t; \vec{x}) - \vec{f}(t; \vec{y})\| \leq L \|\vec{x} - \vec{y}\|
-> $$
-
-En términos geométricos elementales para el caso escalar ($n=1$):
-* La condición de Lipschitz impone que la pendiente de la secante que une dos puntos cualesquiera sobre la superficie de $f(x)$ está estrictamente acotada por la constante de Lipschitz $L$.
-* Cualquier función con pendiente infinita (derivada vertical) o discontinuidades de salto en una vecindad **no es localmente Lipschitz**.
-* **Criterio Práctico:** Si el jacobiano o las derivadas parciales $\frac{\partial f_i}{\partial x_j}$ existen y son continuas en un dominio abierto, la función es garantizadamente localmente Lipschitz en esa región.
-
-### Teorema de Existencia y Unicidad Local (Lema de Picard)
-Si $\vec{f}(t; \vec{x})$ es continua a tramos en $t$ y **localmente Lipschitz** en $\vec{x}$ alrededor del punto inicial $\vec{x}_0$ para todo $t \in [t_0, t_1]$, entonces existe un intervalo de tiempo pequeño $\delta > 0$ tal que el PVI:
+Además, los vectores $\vec{x}$ y $\vec{f}(t;\vec{x})$ son:
 
 $$
-\dot{\vec{x}} = \vec{f}(t; \vec{x}), \quad \vec{x}(t_0) = \vec{x}_0
+\vec{x} 
+=
+\begin{bmatrix}
+x_1 \\
+x_2 \\
+\vdots \\
+x_n
+\end{bmatrix},
+\quad \quad
+\vec{f}(t;\vec{x})
+=
+\begin{bmatrix}
+f_1(t;\vec{x}) \\
+f_2(t;\vec{x}) \\
+\vdots \\
+f_n(t;\vec{x})
+\end{bmatrix}
 $$
 
-posee una **solución única** $\vec{x}(t) = \varphi(t; t_0, \vec{x}_0)$ confinada estrictamente en el intervalo local $[t_0, t_0 + \delta]$.
+Una EDO se puede entender como un campo vectorial en $\mathbb{R}^n$, es decir, un espacio $n$ dimensional con un vector asociado a cada elemento del mismo. A continuación se muestran ejemplos en $\mathbb{R}^2$ y $\mathbb{R}^3$.
 
-> ### Ejemplo: Violación de la Unicidad
-> Considere el PVI escalar: $\dot{x} = x^{1/3}$ con $x(0) = 0$.
-> 
-> La derivada parcial es $\frac{\partial f}{\partial x} = \frac{1}{3x^{2/3}}$, la cual diverge a infinito cuando $x \to 0$. Al no ser localmente Lipschitz en el origen, la unicidad colapsa. El sistema presenta dos soluciones válidas para la misma condición inicial:
+![Ecuación diferencial de orden](/course-images/analisis-numerico/tema-5/4/fig1.png)
+
+![Ecuación diferencial de orden](/course-images/analisis-numerico/tema-5/4/fig2.png)
+
+Observando la forma del campo vectorial se pueden representar posibles trayectorias o soluciones de la EDO. En particular, a la representación en $\mathbb{R}^2$ se le conoce como plano de fase y fue una de las primeras técnicas para aproximar soluciones.
+
+![Ecuación diferencial de orden](/course-images/analisis-numerico/tema-5/4/fig3.png)
+
+## Existencia y unicidad de soluciones
+
+Antes de aproximar la solución de una ecuación diferencial, es necesario determinar si la solución existe y es única, de lo contrario, la simulación numérica podría producir resultados incorrectos.
+
+> **Definición.** **Continuidad a tramos**: $\vec{f}(t;\vec{x})$ es continua a tramos en $t$ en un intervalo $J \subset \mathbb{R}$ si para todo subintervalo acotado $J_0 \subset J$, $\vec{f}$ es continua en $t$ para todo $t \in J_0$, excepto, posiblemente, en un número finito de puntos, en los cuales $\vec{f}$ puede tener discontinuidades con saltos finitos. [3, cap. 3]
+
+> **Definición.** **Función Localmente Lipschitz**: $\vec{f}(t;\vec{x})$ es localmente Lipschitz en $\vec{x}$, en un punto $\vec{x}_0$, si existe una vecindad (abierta) $N(\vec{x}_0, r) = \left\{\vec{x} \in \mathbb{R}^n \mid \lVert \vec{x} - \vec{x}_0\rVert < r\right\}$ en la cual $\vec{f}(t;\vec{x})$ satisface la condición de Lipschitz.
+>
 > $$
-> x(t) = 0 \quad \text{y} \quad x(t) = \left(\frac{2t}{3}\right)^{3/2}
+> \lVert \vec{f}(t;\vec{x})-\vec{f}(t;\vec{y})\rVert \leq L\lVert \vec{x}-\vec{y}\rVert, \ L>0
 > $$
+>
+> Una función $\vec{f}(t; \vec{x})$ es localmente Lipschitz en $\vec{x}$ en un dominio (un conjunto abierto y conexo) $D \subset \mathbb{R}^n$ si es localmente Lipschitz en cada punto $\vec{x}_0 \in D$. [3, cap. 3]
 
----
+En el caso escalar (cuando $n=1$) y $f$ depende solo de $x$:
 
-## Existencia Global y Unicidad de Soluciones
+- En una gráfica de $f(x)$ contra $x$ una línea recta que una dos puntos cualesquiera de $f(x)$ no puede tener una pendiente cuyo valor absoluto sea mayor que $L$.
 
-El teorema de Picard es intrínsecamente local: asegura la solución en un entorno $[t_0, t_0 + \delta]$, pero no descarta que la variable de estado diverja antes de completar el intervalo de interés $[t_0, t_1]$.
+- Cualquier función $f(x)$ que tiene una pendiente infinita en algún punto, no es localmente Lipschitz en el mismo.
 
-> ### Ejemplo: Tiempo de escape finito
-> Sea $\dot{x} = -x^2$ con $x(0) = -1$. La función es suave y localmente Lipschitz en cualquier entorno compacto. No obstante, al resolver por separación de variables se obtiene:
+- Una función discontinua no es localmente Lipschitz en los puntos de discontinuidad.
+
+<!-- -->
+
+- Por otro lado, si $f'(x)$ es continua en un punto $x_0$ entonces $f(x)$ es localmente Lipschitz en ese punto, ya que la continuidad de $f'(x)$ asegura que $|f'(x)|$ está acotada por una constante $k$ en una vecindad de $x_0$, lo que implica que $f(x)$ satisface la condición de Lipschitz con $L = k$.
+
+- La función $f(x) = x^{1/3}$ no es localmente Lipschitz en $x = 0$, ya que
+
+  $$
+  f'(x) = \frac{1}{3x^{2/3}} \rightarrow \infty \ \text{cuando} \ x\rightarrow 0
+  $$
+
+En general, si para $t \in J \subset \mathbb{R}$ y $\vec{x}$ en un dominio $D \subset \mathbb{R}^n$,  $\vec{f}(t; \vec{x})$ y todas sus derivadas parciales $(\partial f_i(t; \vec{x}) /\partial x_j)$ son continuas, entonces $\vec{f}(t; \vec{x})$ es localmente Lipschitz en $\vec{x}$ en $J \times D$.
+
+> **Lema.** Sea $\vec{f}(t; \vec{x})$ una función continua a tramos en $t$ y localmente Lipschitz en $\vec{x}$ en el punto $\vec{x}_0$, para toda $t \in [t_0, t_1]$. Entonces, existe $\delta > 0$ tal que la ecuación diferencial $\dot{\vec{x}} = \vec{f}(t; \vec{x})$, con $\vec{x}(t_0) = \vec{x}_0$ tiene una solución única en $[t_0, t_0 + \delta]$, que se denotará como
+>
 > $$
-> x(t) = \frac{1}{t - 1}
+> \vec{x} (t) = \varphi (t; t_0; \vec{x}_0)
 > $$
-> Notemos que $\lim_{t \to 1^-} x(t) = -\infty$. La solución deja de existir en $t=1$ debido a un **tiempo de escape finito**, colapsando cualquier simulación numérica en ese punto.
+>
+> [3, cap. 3]
 
-### Extensión Global
+Sin la condición local de Lipschitz no se puede asegurar la unicidad de la solución.
 
-> ### Definición: Condición de Lipschitz Global
-> Una función es **globalmente Lipschitz** si cumple la desigualdad de acotación para **cualquier par de puntos** del espacio global $\mathbb{R}^n$ utilizando la misma constante uniforme $L$:
+> **Ejemplo.** La ecuación diferencial
+>
 > $$
-> \|\vec{f}(t; \vec{x}) - \vec{f}(t; \vec{y})\| \leq L \|\vec{x} - \vec{y}\|, \quad \forall \vec{x}, \vec{y} \in \mathbb{R}^n
+> \dot{x} = x^{1/3}
 > $$
-> Para funciones diferenciables, esto exige que todas las derivadas parciales de la función estén acotadas uniformemente en todo el espacio.
+>
+> con la condición inicial $x(0)=0$, tiene dos soluciones diferentes
+>
+> $$
+> x_1(t) = \left(\frac{2t}{3}\right)^{3/2} \qquad \text{y} \qquad x_2(t) = 0
+> $$
+>
+> (La primera se obtiene utilizando separación de variables). Esto se debe a que $f(x)=x^{1/3}$ no es localmente Lipschitz en $x_0=0$.
 
-### Teorema de Existencia y Unicidad Global
-Si $\vec{f}(t; \vec{x})$ es continua a tramos en $t$ y **globalmente Lipschitz** en $\vec{x}$ para todo $t \in [t_0, t_1]$, entonces el sistema garantiza una solución única y acotada a lo largo de **todo** el intervalo completo $[t_0, t_1]$.
+El lema es un resultado local porque garantiza la existencia y unicidad de la solución en un intervalo $[t_0, t_0 + \delta]$, el cual podría no incluir un intervalo dado $[t_0, t_1]$. De hecho la solución puede cesar de existir después de cierto tiempo.
 
-Esta rigurosa condición global se cumple de forma nativa en sistemas lineales continuos de la forma:
+> **Ejemplo.** En la ecuación diferencial
+>
+> $$
+> \dot{x} = -x^2
+> $$
+>
+> $f(x) = -x^2$ es localmente Lipschitz para todo $x$.
+>
+> $$
+> \text{Tomando} \ x(0)=-1 \Rightarrow x(t)=\frac{1}{t-1} \Rightarrow \lim_{t\rightarrow1^-} x(t) =-\infty
+> $$
+>
+> Se verifica que la solución tiene un tiempo de escape finito en $t = 1$.
+
+## Existencia global y unicidad de soluciones
+
+> **Definición.** **Función Globalmente Lipschitz**: Una función $\vec{f}(t; \vec{x})$ es globalmente Lipschitz en $\vec{x}$ si
+>
+> $$
+> \lVert \vec{f}(t;\vec{x})-\vec{f}(t;\vec{y})\rVert \leq L\lVert \vec{x}-\vec{y}\rVert, \ L>0
+> $$
+>
+> para toda $\vec{x},\vec{y}\in\mathbb{R}^n$ con la misma constante de Lipschitz $L$.
+>
+> Si $\vec{f}(t; \vec{x})$ y sus derivadas parciales $(\partial f_i(t; \vec{x}) /\partial x_j)$ son continuas para toda $\vec{x} \in \mathbb{R}^n$, entonces $\vec{f}(t; \vec{x})$ es globalmente Lipschitz en $\vec{x}$ si y solo si las derivadas parciales $(\partial f_i(t; \vec{x}) /\partial x_j)$ son globalmente acotadas, uniformemente en $t$. [3, cap. 3]
+
+$f(x) = -x^2$ es localmente Lipschitz para todo $x$, pero no globalmente Lipschitz porque $f'(x) = -2x$ no está acotada globalmente.
+
+> **Lema.** Sea $\vec{f}(t; \vec{x})$ una función continua a tramos en $t$ y globalmente Lipschitz en $\vec{x}$ para toda $t \in [t_0, t_1]$. Entonces, la ecuación diferencial $\dot{\vec{x}} = \vec{f} (t; \vec{x})$, con $\vec{x}(t_0) = \vec{x}_0$, tiene una solución única en $[t_0, t_1]$. [3, cap. 3]
+
+La condición global de Lipschitz es satisfecha por sistemas lineales de la forma
 
 $$
-\dot{\vec{x}} = A(t)\vec{x} + \vec{g}(t)
+\dot{\vec{x}} = A(t) \vec{x} + \vec{g} (t)
 $$
 
-siempre que la matriz dinámicamente acotada $A(t)$ no diverja en el intervalo de interés. Para sistemas fuertemente no lineales, la condición global es sumamente restrictiva, por lo que se suele recurrir alternativamente a teoremas de acotación en conjuntos invariantes compactos (como los criterios de estabilidad de Lyapunov).
+si $A(t)$ está acotada, pero es una condición muy restrictiva para sistemas no lineales.
+
+Existen otros teoremas de existencia global de soluciones que son menos restrictivos. Sin embargo, los conceptos presentados son suficientes para ofrecer un panorama global del problema.
+
+## Referencias
+
+1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.
+
+2.  D. G. Zill, *Ecuaciones diferenciales con aplicaciones de modelado*. 9.<sup>a</sup> ed., Cengage Learning, México, 2009.
+
+3.  H. K. Khalil, *Nonlinear Systems*. 3.<sup>a</sup> ed., Prentice Hall, Upper Saddle River, NJ, 2002.
+
+4.  R. L. Burden y J. D. Faires, *Análisis numérico*. 7.<sup>a</sup> ed., Thomson, México, 2002.

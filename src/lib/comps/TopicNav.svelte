@@ -6,9 +6,10 @@
 	{
 		current: [course: string, topic: string, subtopic: string]
 		tree: TopicTree
+		unit?: string
 	}
 
-	const { tree, current }: Props = $props();
+	const { tree, current, unit = "" }: Props = $props();
 
 	// svelte-ignore state_referenced_locally
 	const topics = $state(tree.map(([topic, subtopics]) => {
@@ -73,7 +74,7 @@
 							class={["topic reset title", { isCurrent }]}
 							onclick={toggle(topic.id)}
 						>
-							<span class="topic-title">{topic.title}</span>
+							<span class="topic-title">{unit ? `${unit} ${topic.title}` : topic.title}</span>
 							<span class="topic-toggle">
 								{open ? "–" : "+"}
 							</span>

@@ -1,98 +1,136 @@
 ---
 number: 2
-title: Métodos de Euler y Euler-Gauss
-description: Lorem ipsum dolor sit amet
+title: "Método de Euler y Euler-Gauss"
+description: "Métodos de Euler y Euler-Gauss para ecuaciones diferenciales ordinarias."
 ---
 ## Introducción
 
-Los algoritmos de resolución para ecuaciones diferenciales ordinarias (EDO) se centran de forma canónica en ecuaciones de primer orden. Esto se debe a que cualquier EDO de orden $n$ puede reescribirse matemáticamente como un sistema de $n$ ecuaciones diferenciales acopladas de primer orden. 
+Los métodos numéricos que se presentan en este tema (y en los siguientes) se centran en la solución de ecuaciones diferenciales de primer orden ya que, en general, una EDO de orden $n$ se puede representar como un sistema de $n$ ecuaciones diferenciales de primer orden. Además, **la aproximación generará una función definida de forma tabular con espaciamiento constante $h$**.
 
-La aproximación numérica de estos problemas genera una **solución definida en forma tabular** sobre un conjunto discreto de puntos equiespaciados mediante un tamaño de paso constante $h$. La estructura estándar de una EDO de primer orden se define como:
+La forma genérica de una ecuación diferencial de primer orden es:
 
 $$
-y' = f(x, y) \quad \text{donde } y' = \frac{\mathrm{d}y}{\mathrm{d}x}
+y'=f(x,y)
 $$
 
-Cualquier ecuación de primer orden puede ser llevada a esta formulación explícita mediante manipulaciones algebraicas, aislando por completo la primera derivada en el miembro izquierdo.
-
----
+donde $y'=\frac{\mathrm{d}y}{\mathrm{d}x}$. Cabe mencionar que una EDO de primer orden siempre se puede llevar a esta forma mediante manipulaciones algebraicas, es decir, despejando a $y'$.
 
 ## Método de Euler
 
-El método de Euler es el esquema numérico más elemental para resolver problemas de valor inicial (PVI) de primer orden. Su deducción formal surge al integrar ambos lados de la EDO en un rango infinitesimal de un solo paso, delimitado entre el nodo actual $x_0$ y el nodo consecutivo $x_1$:
+- Uno de los métodos más sencillos para resolver EDO de primer orden, sujetas a condiciones iniciales, es el de Euler.
+
+- Consiste en integrar la ecuación diferencial entre un punto $x_0$ y $x_1$ como se indica a continuación:
+
+  $$
+  \int_{x_0}^{x_1} y' \mathrm{d}x = \int_{x_0}^{x_1} f(x,y) \mathrm{d}x
+  $$
+
+  En el miembro izquierdo, la integral es inmediata.
+
+  $$
+  \left. y \right|_{x_0}^{x_1} = y_1-y_0 = \int_{x_0}^{x_1} f(x,y) \mathrm{d}x
+  $$
+
+En el miembro derecho se tiene que emplear integración numérica. Sin embargo, los métodos vistos anteriormente dependen de tener al menos dos puntos de una función (por ejemplo, trapecial necesita al menos 2 puntos). Por ello, se asume que $f(x,y)$ es constante en todo el intervalo de integración y toma el valor de $f(x_0,y_0)$.
 
 $$
-\int_{x_0}^{x_1} y' \mathrm{d}x = \int_{x_0}^{x_1} f(x,y) \mathrm{d}x
+y_1-y_0 \approx \int_{x_0}^{x_1} f(x_0,y_0) \mathrm{d}x
 $$
 
-En el miembro izquierdo, la integración de la derivada es inmediata por el Teorema Fundamental del Cálculo:
+Al ser constante el argumento, sale de la integral.
 
 $$
-y\Big|_{x_0}^{x_1} = y_1 - y_0
+y_1-y_0 \approx f(x_0,y_0) \int_{x_0}^{x_1} \mathrm{d}x
 $$
 
-Para resolver la integral del miembro derecho sin conocer la función analítica continua $y(x)$, el método asume la aproximación más simple: considera que la derivada de la función, $f(x,y)$, permanece **constante** a lo largo de todo el intervalo $[x_0, x_1]$, fijando su valor en el extremo inicial del paso, es decir, en el punto conocido $(x_0, y_0)$. 
-
-Al ser tratada como una constante, sale de la integral:
-
 $$
-y_1 - y_0 \approx f(x_0,y_0) \int_{x_0}^{x_1} \mathrm{d}x \implies y_1 - y_0 = f(x_0,y_0)(x_1 - x_0)
+y_1-y_0 \approx f(x_0,y_0) (x_1-x_0)= h f(x_0,y_0)
 $$
 
-Definiendo la longitud del intervalo como el tamaño de paso $h = x_1 - x_0$, obtenemos la ecuación de actualización para el primer nodo:
+Despejando a $y_1$ se obtiene:
 
 $$
-\begin{cases}
-y_1 = y_0 + h f(x_0,y_0) \\
-x_1 = x_0 + h
-\end{cases}
+\left\{
+\begin{aligned}
+y_1 &= y_0 + h f(x_0,y_0) \\
+x_1 &= x_0+h
+\end{aligned}
+\right. \tag{1}
 $$
 
-
-
-Generalizando este proceso iterativo para cualquier par de nodos consecutivos en la malla $(x_i, y_i)$, se establece la estructura global del **Método de Euler**:
+El resultado anterior se puede generalizar para cualquier pareja ordenada $(x_i,y_i)$.
 
 $$
-\begin{cases}
-y_{i+1} = y_i + h f(x_i,y_i) \\
-x_{i+1} = x_i + h
-\end{cases}
+\boxed{
+{\color{purple}
+\left\{
+\begin{aligned}
+y_{i+1} &= y_i + h f(x_i,y_i) \\
+x_{i+1} &= x_i+h
+\end{aligned}
+\right.
+}
+} \tag{2}
 $$
 
----
+La expresión (2) se conoce como **método de Euler**.
 
-## Método de Euler-Gauss (Euler Modificado / Heun)
+## Método de Euler-Gauss
 
-El método de Euler simple asume que la pendiente al inicio del intervalo representa fielmente la tendencia de la curva en todo el paso $h$. Esto introduce un error de truncamiento considerable si la función presenta concavidades notables.
+- El método de Euler ofrece buenos resultados siempre y cuando $f(x,y)$ tenga variaciones pequeñas con el tamaño de paso $h$ seleccionado.
 
-Para corregir esta desviación, el método de **Euler-Gauss** propone una estrategia de tipo **predictor-corrector**. En lugar de asumir una pendiente constante, calcula el área de la integral derecha aproximándola mediante la **regla trapecial**, promediando las pendientes en ambos extremos del intervalo $[x_0, x_1]$:
+- Sin embargo, existen formas de mejorar la aproximación de la solución de la EDO, las cuales agregan modificaciones al método previo.
 
-$$
-\int_{x_0}^{x_1} f(x,y) \mathrm{d}x \approx \frac{h}{2}\left[f(x_0,y_0) + f(x_1,y_1)\right]
-$$
+- Por ejemplo, una vez que se obtuvieron $x_1$ y $y_1$ con (1), se puede calcular $f(x_1,y_1)$ y con dos valores de $f(x,y)$ emplear integración trapecial en el miembro derecho, es decir,
 
-Sustituyendo esta aproximación en la ecuación integrada:
+  $$
+  \int_{x_0}^{x_1} y' \mathrm{d}x = \int_{x_0}^{x_1} f(x,y) \mathrm{d}x \approx \frac{h}{2}\left[f(x_0,y_0) + f(x_1,y_1)\right]
+  $$
 
-$$
-y_1 - y_0 = \frac{h}{2}\left[f(x_0,y_0) + f(x_1,y_1)\right] \implies y_1 = y_0 + \frac{h}{2}\left[f(x_0,y_0) + f(x_1,y_1)\right]
-$$
-
-### El bucle predictor-corrector
-El inconveniente de esta expresión es que es de carácter *implícito*: para calcular el valor corregido $y_1$ en el miembro izquierdo, se necesita evaluar $f(x_1, y_1)$ en el miembro derecho, cuyo valor de $y_1$ es precisamente la incógnita. 
-
-Para romper esta dependencia, el método realiza dos fases lógicas:
-
-1. **Predicción:** Se estima un valor provisional para el siguiente nodo, denotado como ${y_{i+1}}_E$, utilizando el método clásico de Euler (proyección lineal hacia adelante).
-2. **Corrección:** Se utiliza el valor estimado en la predicción para calcular la pendiente en el extremo derecho del intervalo $f(x_{i+1}, {y_{i+1}}_E)$, permitiendo resolver de forma explícita el promedio de la regla trapecial.
-
-
-
-Generalizando de manera sistemática para cualquier nodo $i$, la formulación matemática definitiva del **Método de Euler-Gauss** se define como:
+Nuevamente, el miembro izquierdo tiene antiderivada directa, y se obtiene
 
 $$
-\begin{cases}
-{y_{i+1}}_E = y_i + h f(x_i,y_i) & \text{(Fase Predictora)} \\
-x_{i+1} = x_i + h & \text{(Actualización del nodo)} \\
-y_{i+1} = y_i + \frac{h}{2}\left[f(x_i,y_i) + f(x_{i+1},{y_{i+1}}_E)\right] & \text{(Fase Correctora)}
-\end{cases}
+y_1-y_0 \approx \frac{h}{2}\left[f(x_0,y_0) + f(x_1,y_1)\right]
 $$
+
+$$
+y_1 \approx y_0 + \frac{h}{2}\left[f(x_0,y_0) + f(x_1,{\color{red}{y_1}})\right]
+$$
+
+El valor de **$y_1$** se obtiene del método de **Euler**, con lo cual se llega a:
+
+$$
+\left\{
+\begin{aligned}
+{\color{red}{{y_{1}}_E}} &= y_0 + h f(x_0,y_0) \\
+x_1 &= x_0+h \\
+y_1 &= y_0 + \frac{h}{2}\left[f(x_0,y_0) + f(x_1,{\color{red}{{y_{1}}_E}})\right]
+\end{aligned}
+\right.
+$$
+
+El resultado previo se puede generalizar para cualquier pareja ordenada $(x_i,y_i)$.
+
+$$
+\boxed{
+{\color{blue}
+\left\{
+\begin{aligned}
+{\color{red}{{y_{i+1}}_E}} &= y_i + h f(x_i,y_i) \\
+x_{i+1} &= x_i+h \\
+y_{i+1} &= y_i + \frac{h}{2}\left[f(x_i,y_i) + f(x_{i+1},{\color{red}{{y_{i+1}}_E}})\right]
+\end{aligned}
+\right.
+}
+} \tag{3}
+$$
+
+La expresión (3) se conoce como **método de Euler-Gauss**.
+
+## Referencias
+
+1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.
+
+2.  R. L. Burden y J. D. Faires, *Análisis numérico*. 7.<sup>a</sup> ed., Thomson, México, 2002.
+
+3.  S. C. Chapra y R. P. Canale, *Métodos numéricos para ingenieros*. 7.<sup>a</sup> ed., McGraw-Hill Interamericana, México, 2015.

@@ -7,6 +7,7 @@ export type BaseHeading =
 {
 	level: HeadingLevel
 	title: string
+	html: string
 	slug: string
 }
 
@@ -95,6 +96,11 @@ export type Course =
 {
 	id: string
 	title: string
+	description: string
+	icon: string
+	color: string
+	unit: string
+	subunits: string
 	topics: {
 		[topic: string]: Topic | undefined
 	}
@@ -105,7 +111,9 @@ export type CourseTree =
 	[course: string]: Course | undefined
 }
 
-export type TopicTree = [Omit<Topic, "subtopics">, Subtopic[]][]
+export type SubtopicSummary = Pick<Subtopic, "id" | "title" | "number">
+
+export type TopicTree = [Omit<Topic, "subtopics">, SubtopicSummary[]][]
 
 export type CourseTopicTree =
 {

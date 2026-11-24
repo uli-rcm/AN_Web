@@ -50,10 +50,11 @@ export const load: PageServerLoad = async function({
 	if (subtopic == undefined)
 		throw error(404, `El subtema ${subtema} no existe.`)
 
+	// Solo los datos que usa la página: el árbol de temas lleva títulos, no contenido.
 	return {
 		tree: Courses.courseTree[curso],
-		course,
-		topic,
+		course: { id: course.id, title: course.title, unit: course.unit },
+		topic: { id: topic.id, title: topic.title },
 		subtopic,
 		current: [curso, tema, subtema] as [string, string, string]
 	}

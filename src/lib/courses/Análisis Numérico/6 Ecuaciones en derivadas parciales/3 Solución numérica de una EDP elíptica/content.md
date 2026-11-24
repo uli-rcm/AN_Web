@@ -1,99 +1,100 @@
 ---
 number: 3
-title: Solución numérica de una EDP elíptica
-description: Lorem ipsum dolor sit amet
+title: "Solución numérica de una EDP elíptica (teoría)"
+description: "Ecuaciones elípticas y su solución numérica con diferencias finitas."
 ---
-## EDPs Elípticas y la Ecuación de Poisson
+## EDP elípticas
 
-Las ecuaciones diferenciales parciales (EDP) elípticas ($B^2 - 4AC < 0$) modelan sistemas físicos que han alcanzado el **estado estacionario** o de equilibrio dinámico, lo que significa que las variables de estado son independientes del tiempo.
+- Comúnmente, las ecuaciones elípticas ($B^2-4AC < 0$) se utilizan para caracterizar sistemas en estado estacionario.
 
-El modelo elíptico fundamental en dos dimensiones espaciales es la **Ecuación de Poisson**:
+- Como en la ecuación de Laplace **$\frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = 0$**, esto se indica por la ausencia de una derivada con respecto al tiempo.
 
-$$
-\nabla^2 u(x,y) = f(x,y) \implies \frac{\partial^2 u(x,y)}{\partial x^2} + \frac{\partial^2 u(x,y)}{\partial y^2} = f(x,y)
-$$
+- Así, estas ecuaciones se emplean para determinar la distribución en estado estacionario de una incógnita en dos dimensiones espaciales.
 
-Este problema se define sobre una región geométrica rectangular $R = \{ (x,y) \mid a < x < b, \, c < y < d \}$ y está sujeto a **condiciones de frontera de Dirichlet**, donde los valores de la función son conocidos sobre todo el contorno cerrado $S$:
+## Solución de una EDP elíptica
 
-$$
-u(x,y) = g(x,y) \quad \forall (x,y) \in S
-$$
-
-Si la función fuente es nula ($f(x,y) = 0$), el modelo se reduce a la célebre **Ecuación de Laplace**, que gobierna distribuciones térmicas estables, potenciales electrostáticos y flujos laminares incompresibles.
-
----
-
-## Discretización del Dominio: La Malla Bidimensional
-
-Para resolver numéricamente el problema mediante el **Método de Diferencias Finitas**, el dominio continuo $R$ se transforma en una cuadrícula discreta o retícula espacial.
-
-
-
-1. Se seleccionan los enteros $n$ y $m$ para particionar los ejes espaciales.
-2. Se definen los tamaños de paso constantes para cada dirección:
-   $$
-   h = \frac{b - a}{n}, \quad k = \frac{d - c}{m}
-   $$
-3. Se generan las líneas de cuadrícula a través de las coordenadas discretas $(x_i, y_j)$:
-   $$
-   \begin{split}
-   x_i = a + ih, \quad i = 0, 1, \dots, n \\
-   y_j = c + jk, \quad j = 0, 1, \dots, m
-   \end{split}
-   $$
-
-Las intersecciones entre estas líneas se denominan **puntos de red o nodos**. Estos se clasifican en:
-* **Nodos de Frontera:** Aquellos donde $i = 0, n$ o $j = 0, m$. En estos puntos, el valor de $u_{i,j}$ es conocido de antemano por la función de contorno $g(x_i, y_j)$.
-* **Nodos Internos:** Aquellos donde $i \in \{1, \dots, n-1\}$ y $j \in \{1, \dots, m-1\}$. Sus valores son las incógnitas algebraicas que el método debe calcular.
-
----
-
-## El Operador de Diferencias Centrales
-
-Para cada nodo de red interno $(x_i, y_j)$, las derivadas parciales de segundo orden de la ecuación continua se reemplazan por sus respectivas aproximaciones de diferencias finitas centrales de segundo orden de precisión ($\mathcal{O}(h^2)$ y $\mathcal{O}(k^2)$):
+En esta sección se estudiará la ecuación diferencial elíptica de Poisson,
 
 $$
-\frac{\partial^2 u(x,y)}{\partial x^2} \approx \frac{u(x_{i-1},y_j) - 2u(x_i,y_j) + u(x_{i+1},y_j)}{h^2}
+\nabla^2u(x,y) = f(x,y),
 $$
 
 $$
-\frac{\partial^2 u(x,y)}{\partial y^2} \approx \frac{u(x_i,y_{j-1}) - 2u(x_i,y_j) + u(x_i,y_{j+1})}{k^2}
+\frac{\partial^2 u(x,y)}{\partial x^2} + \frac{\partial^2 u(x,y)}{\partial y^2} = f(x,y).
 $$
 
-Sustituyendo estas expresiones mecánicas en la ecuación original de Poisson, obtenemos la ecuación algebraica local para el nodo $(i,j)$:
+en $R=\left\{ (x,y) \mid a<x<b,\ c<y<d \right\}$, con
 
 $$
-\frac{u(x_{i-1},y_j) - 2u(x_i,y_j) + u(x_{i+1},y_j)}{h^2} + \frac{u(x_i,y_{j-1}) - 2u(x_i,y_j) + u(x_i,y_{j+1})}{k^2} = f(x_i,y_j)
+u(x,y) = g(x,y), \quad \text{para} \quad (x,y) \in S.
 $$
 
----
+donde $S$ denota la frontera de $R$ y la función $g(x,y)$ corresponde a las condiciones de frontera.
 
-## La Molécula Computacional de 5 Puntos
-
-Para simplificar la estructura algebraica y optimizar el cálculo computacional, multiplicamos toda la ecuación por $-h^2$ y agrupamos los términos en función de la razón de aspecto de la malla $\left(\frac{h}{k}\right)^2$. Esto da lugar al esquema acoplado de **Diferencias Centrales**:
+El método utilizado es una adaptación del método de diferencias finitas para problemas con valores en la frontera. El primer paso consiste en seleccionar los enteros $m$ y $n$, y en definir los tamaños de paso $h$ y $k$ mediante $h=\frac{b-a}{n}$ y $k=\frac{d-c}{m}$. La división del intervalo $[a,b]$ en $n$ partes iguales de ancho $h$, y del intervalo $[c,d]$ en $m$ partes iguales de ancho $k$, da como resultado una cuadrícula en el rectángulo $R$ al trazar líneas verticales y horizontales a través de los puntos con coordenadas $(x_i,y_j)$, donde
 
 $$
-2\left[\left( \frac{h}{k} \right)^2+1\right]u(x_i,y_j) - \left[u(x_{i-1},y_j) + u(x_{i+1},y_j)\right] - \left( \frac{h}{k} \right)^2 \left[u(x_{i},y_{j-1}) + u(x_{i},y_{j+1})\right] = -h^2f(x_i,y_j)
+\begin{split}
+    x_i &= a + ih, \quad i=0,1,\dots,n,\\
+    y_j &= c + jk, \quad j=0,1,\dots,m.
+    \end{split}
 $$
 
-Si se adopta una malla cuadrada ideal donde los espaciamientos son idénticos ($h = k$), la ecuación se simplifica drásticamente en la clásica relación de **Estrella de 5 puntos**:
+![Solución de una EDP elíptica](/course-images/analisis-numerico/tema-6/3/Diagrama.png)
+
+Las líneas $x=x_i$ y $y=y_j$ son *líneas de cuadrícula*, y sus intersecciones son los *puntos de red* de la cuadrícula.
+
+![Solución de una EDP elíptica](/course-images/analisis-numerico/tema-6/3/Diagrama2.png)
+
+En cada punto de red del interior de la cuadrícula $(x_i,y_j)$ con $i=1,\dots,n-1$ y con $j=1,\dots,m-1$, se utilizan las fórmulas de derivación centradas obtenidas con polinomios de segundo grado.
 
 $$
-4u(x_i,y_j) - u(x_{i-1},y_j) - u(x_{i+1},y_j) - u(x_i,y_{j-1}) - u(x_i,y_{j+1}) = -h^2f(x_i,y_j)
+\frac{\partial^2 u(x,y)}{\partial x^2} \approx \frac{u(x_{i-1},y_j)-2u(x_i,y_j)+u(x_{i+1},y_j)}{h^2}.
 $$
 
+$$
+\frac{\partial^2 u(x,y)}{\partial y^2} \approx \frac{u(x_i,y_{j-1})-2u(x_i,y_j)+u(x_i,y_{j+1})}{k^2}.
+$$
 
+El uso de estas fórmulas en la ecuación de Poisson permite expresarla en los puntos $(x_i, y_j)$ como:
 
-Esta molécula computacional establece que el estado en cualquier nodo interno está acoplado algebraicamente de forma directa con sus cuatro vecinos inmediatos (izquierdo, derecho, inferior y superior).
+$$
+\begin{split}
+    \frac{u(x_{i-1},y_j)-2u(x_i,y_j)+u(x_{i+1},y_j)}{h^2}
+    &+ \frac{u(x_i,y_{j-1})-2u(x_i,y_j)+u(x_i,y_{j+1})}{k^2} \\
+    &=
+    f(x_i,y_j),
+    \end{split}
+$$
 
----
+para toda $i=1,\dots,n-1$ y $j=1,\dots,m-1$, y las condiciones de frontera como
 
-## Estructuración del Sistema Lineal Global
+$$
+\begin{matrix}
+    u(x_0,y_j)=g(x_0,y_j) & \text{y} & u(x_n,y_j) =g(x_n,y_j), & \forall j=1,\dots,m-1, \\
+    u(x_i,y_0)=g(x_i,y_0) & \text{y} & u(x_i,y_m) =g(x_i,y_m), & \forall i=1,\dots,n-1.
+    \end{matrix}
+$$
 
-Al aplicar la molécula de diferencias en cada uno de los nodos internos, se genera un sistema interconectado de $(n-1) \times (m-1)$ ecuaciones lineales algebraicas simultáneas.
+En la forma de la ecuación de diferencias, esto da como resultado el **método de las diferencias centrales**:
 
-Para organizar eficientemente este sistema en una estructura matricial de la forma $A\vec{u} = \vec{b}$, se realiza un proceso de **ordenamiento lexicográfico** (u ordenamiento natural). Las variables del arreglo bidimensional $u(x_i, y_j)$ se vectorizan linealmente recorriendo la malla consecutivamente de izquierda a derecha y fila por fila de arriba hacia abajo (o de abajo hacia arriba):
+$$
+\begin{split}
+    &2\left[\left( \frac{h}{k} \right)^2+1\right]u(x_i,y_j) - \left[u(x_{i-1},y_j) + u(x_{i+1},y_j)\right] \\
+    &-\left( \frac{h}{k} \right)^2 \left[u(x_{i},y_{j-1}) + u(x_{i},y_{j+1})\right] = -h^2f(x_i,y_j).
+    \end{split}
+$$
 
+Al utilizar la información de la frontera, siempre que sea conveniente en el sistema dado por la ecuación en diferencias, es decir, en todos los puntos $(x_i,y_j)$ adyacentes al punto de red de la frontera, se tendrá un sistema de ecuaciones lineales de $(n-1)(m-1)\times(n-1)(m-1)$ cuyas incógnitas son las aproximaciones $u(x_i,y_j)$ en el interior de los puntos de red.
 
+El sistema lineal que contiene estas incógnitas se expresa más eficientemente en cálculos matriciales si se marcan consecutivamente los puntos de red de izquierda a derecha y de arriba abajo.
 
-A partir de este mapeo unidimensional, la matriz de coeficientes global $A$ adopta una estructura simétrica de **matriz en bandas tridiagonal por bloques**. Debido a que la gran mayoría de los elementos de la matriz son ceros, este sistema se resuelve eficientemente mediante métodos numéricos iterativos adaptados para matrices dispersas, tales como Gauss-Seidel, Sobrerelajación Sucesiva (SOR) o el método de Gradiente Conjugado.
+![Solución de una EDP elíptica](/course-images/analisis-numerico/tema-6/3/Diagrama3.png)
+
+## Referencias
+
+1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.
+
+2.  R. L. Burden y J. D. Faires, *Análisis numérico*. 7.<sup>a</sup> ed., Thomson, México, 2002.
+
+3.  S. C. Chapra y R. P. Canale, *Métodos numéricos para ingenieros*. 7.<sup>a</sup> ed., McGraw-Hill Interamericana, México, 2015.

@@ -1,99 +1,85 @@
 ---
 number: 4
-title: Solución numérica de una EDP parabólica
-description: Lorem ipsum dolor sit amet
+title: "Solución numérica de una EDP parabólica (teoría)"
+description: "Ecuaciones parabólicas y su solución numérica con diferencias progresivas y regresivas."
 ---
-## EDPs Parabólicas y la Ecuación de Difusión
+## EDP parabólicas
 
-Las ecuaciones diferenciales parciales (EDP) parabólicas ($B^2 - 4AC = 0$) modelan procesos de **propagación disipativa o evolución transitoria**. A diferencia de los modelos elípticos, los sistemas parabólicos describen cómo una variable de estado evoluciona de manera asimétrica e irreversible tanto en el espacio como en el tiempo.
+- A diferencia de la categoría elíptica, las ecuaciones parabólicas ($B^2-4AC = 0$) determinan cómo una incógnita varía tanto en el espacio como en el tiempo.
 
-El modelo parabólico estándar por excelencia es la **Ecuación de Conducción del Calor (o de Difusión)** en una dimensión espacial:
+- Esto se manifiesta por la presencia de las derivadas espacial y temporal, como la ecuación de conducción de calor **$\frac{\partial T}{\partial t} = \alpha^2\frac{\partial^2 T}{\partial x^2}$**.
 
-$$
-\frac{\partial u(x,t)}{\partial t} = \alpha^2 \frac{\partial^2 u(x,t)}{\partial x^2}, \quad 0 < x < l, \quad t > 0
-$$
+- Tales casos se conocen como problemas de propagación, puesto que la solución se *propaga*, o cambia, con el tiempo.
 
-Donde $\alpha^2$ representa la difusividad térmica o el coeficiente de difusión del medio. Para que el problema esté bien planteado, requiere dos tipos de restricciones:
+## Solución de una EDP parabólica
 
-* **Condiciones de Frontera (Fijas en los extremos espaciales):**
-  $$
-  u(0,t) = u(l,t) = 0, \quad t > 0
-  $$
-* **Condiciones Iniciales (Estado de partida en el instante cero):**
-  $$
-  u(x,0) = f(x), \quad 0 \leq x \leq l
-  $$
-
----
-
-## Discretización del Dominio Espacio-Tiempo
-
-Para transformar la ecuación continua en relaciones algebraicas operables, se construye una malla discreta sobre el plano coordenado $(x, t)$.
-
-1. Se selecciona un entero $n$ para dividir el dominio espacial $l$ en pasos uniformes de longitud $h = \frac{l}{n}$.
-2. Se define un tamaño de paso temporal arbitrario denotado por $k$ ($\Delta t$).
-3. Los nodos fijos de la cuadrícula se denotan formalmente como $(x_i, t_j)$, donde:
-   $$
-   \begin{split}
-   x_i = ih, \quad i = 0, 1, \dots, n \\
-   t_j = jk, \quad j = 0, 1, \dots \ \ \ \ 
-   \end{split}
-   $$
-
-
-
----
-
-## El Método de Diferencias Progresivas (Esquema Explícito)
-
-El método clásico de diferencias progresivas (FTCS: *Forward-Time Central-Space*) reemplaza los operadores diferenciales continuos por aproximaciones algebraicas en un nodo de red interno $(x_i, t_j)$:
-
-* **Derivada Temporal Progresiva ($\mathcal{O}(k)$):** Utiliza una aproximación de primer orden hacia adelante en el tiempo.
-  $$
-  \frac{\partial u(x,t)}{\partial t} \approx \frac{u(x_{i},t_{j+1}) - u(x_{i},t_{j})}{k}
-  $$
-* **Derivada Espacial Central ($\mathcal{O}(h^2)$):** Utiliza una aproximación simétrica de segundo orden en el espacio.
-  $$
-  \frac{\partial^2 u(x,t)}{\partial x^2} \approx \frac{u(x_{i-1},t_j) - 2u(x_i,t_j) + u(x_{i+1},t_j)}{h^2}
-  $$
-
-Sustituyendo ambos operadores en la EDO de calor:
+La ecuación diferencial parcial parabólica que se estudiará es la de calor o difusión
 
 $$
-\frac{u(x_{i},t_{j+1}) - u(x_{i},t_{j})}{k} - \alpha^2 \left[ \frac{u(x_{i-1},t_j) - 2u(x_i,t_j) + u(x_{i+1},t_j)}{h^2} \right] = 0
+\frac{\partial u(x,t)}{\partial t} = \alpha^2 \frac{\partial^2 u(x,t)}{\partial x^2}, \quad 0<x<\ell, \quad t>0,
 $$
 
-### Ecuación de Recurrencia Explícita
-Despejando el término temporal futuro $u(x_{i},t_{j+1})$, el esquema permite calcular el nuevo estado directamente a partir de tres estados conocidos en el renglón temporal previo:
+sujeta a las condiciones de frontera
 
 $$
-u(x_{i},t_{j+1}) = \left( 1 - \frac{2 \alpha^2 k}{h^2} \right) u(x_{i},t_{j}) + \frac{\alpha^2 k}{h^2}\left[ u(x_{i-1},t_j) + u(x_{i+1},t_j) \right]
+u(0,t) = u(\ell,t) = 0, \quad t>0,
 $$
 
-## La Molécula Computacional FTCS
-
-Al definir el parámetro de emallado adimensional como $\lambda = \frac{\alpha^2 k}{h^2}$, la expresión adopta su forma algorítmica canónica:
+y a la condición inicial
 
 $$
-u_{i, j+1} = \lambda u_{i-1, j} + (1 - 2\lambda)u_{i, j} + \lambda u_{i+1, j}
+u(x,0) = f(x), \quad 0\leq x \leq \ell.
 $$
 
-
-
-Esta molécula computacional revela el carácter **explícito** del método: la solución avanzada en el tiempo ($j+1$) se calcula de forma directa y aislada mediante operaciones aritméticas sencillas sobre los nodos vecinos del paso actual ($j$), eliminando la necesidad de resolver sistemas matriciales acoplados en cada iteración temporal.
-
----
-
-## Criterio de Estabilidad Numérica (Condición de Von Neumann)
-
-A pesar de su simplicidad computacional, el método de diferencias progresivas es **condicionalmente estable**. Esto significa que si los tamaños de paso espaciales y temporales no se eligen con extrema rigurosidad, los errores de redondeo numérico se amplificarán exponencialmente, destruyendo la simulación.
-
-Para asegurar la convergencia y estabilidad del algoritmo, el parámetro $\lambda$ debe satisfacer el siguiente criterio restrictivo:
+El método de solución es similar al previo, puesto que el primer paso consiste en seleccionar un entero $n$, y en definir los tamaños de paso $h=\frac{\ell}{n}$ para $x$ y $k$ para $t$. Los puntos de red para este caso son $(x_i,t_j)$, donde $x_i=ih$ para $i=0,1,\dots,n$, y $t_j=jk$, para $j=0,1,\dots$  
+Tomando una aproximación de primer grado para la derivada temporal y de segundo para la espacial, se obtienen las siguientes expresiones:
 
 $$
-\lambda = \frac{\alpha^2 k}{h^2} \leq \frac{1}{2} \implies k \leq \frac{h^2}{2\alpha^2}
+\frac{\partial u(x,t)}{\partial t} \approx \frac{u(x_{i},t_{j+1})-u(x_{i},t_{j})}{k}.
 $$
 
-> **Implicación en Ingeniería:** Si se desea aumentar la precisión espacial duplicando el número de nodos (reduciendo $h$ a la mitad), el paso temporal admisible $k$ debe reducirse a la cuarta parte ($\frac{1}{4}$), ralentizando significativamente el tiempo de cómputo global.
+$$
+\frac{\partial^2 u(x,t)}{\partial x^2} \approx \frac{u(x_{i-1},t_j)-2u(x_i,t_j)+u(x_{i+1},t_j)}{h^2}.
+$$
 
-Para evadir esta fuerte restricción, en simulaciones industriales complejas se opta por métodos **implícitos** (como el de diferencias regresivas o el esquema de *Crank-Nicolson*). Estos métodos sustituyen la derivada espacial en el tiempo futuro ($j+1$), lo que genera sistemas de ecuaciones acoplados de matriz tridiagonal que, aunque requieren mayor costo de cómputo por paso, son algebraicamente **incondicionalmente estables** para cualquier magnitud de $k$.
+![Solución de una EDP parabólica](/course-images/analisis-numerico/tema-6/4/Diagrama.png)
+
+La ecuación diferencial parcial implica que en los puntos de red interiores:
+
+$$
+\frac{\partial u(x_i,t_j)}{\partial t} - \alpha^2 \frac{\partial^2 u(x_i,t_j)}{\partial x^2}=0.
+$$
+
+Y al emplear las aproximaciones se obtiene la siguiente expresión.
+
+$$
+\frac{u(x_{i},t_{j+1})-u(x_{i},t_{j})}{k} - \alpha^2 \frac{u(x_{i-1},t_j)-2u(x_i,t_j)+u(x_{i+1},t_j)}{h^2} = 0.
+$$
+
+Despejando $u(x_{i},t_{j+1})$ se obtiene:
+
+$$
+u(x_{i},t_{j+1}) = \left( 1 -  \frac{2 \alpha^2 k}{h^2} \right) u(x_{i},t_{j}) +  \frac{\alpha^2 k}{h^2}\left[ u(x_{i-1},t_j) + u(x_{i+1},t_j) \right].
+$$
+
+Esta expresión permite aproximar explícitamente los valores de $u(x_{i},t_{j+1})$ utilizando la información calculada anteriormente. Es decir, que con $u(x,0)=f(x)$ se calculan los valores de $u(x,t_1)$ y así sucesivamente. A esto se le conoce con el nombre de **método de diferencias progresivas**.
+
+**Condición de estabilidad**
+
+Si se define $\lambda = \frac{\alpha^2 k}{h^2}$, entonces el método será estable si y solo si:
+
+$$
+\lambda \leq \frac{1}{2}.
+$$
+
+Este es un método explícito, condicionalmente estable. Existen métodos incondicionalmente estables, como el de las diferencias regresivas, pero no son explícitos (se tiene que resolver un sistema de ecuaciones para cada valor de $t_j$).
+
+![Solución de una EDP parabólica](/course-images/analisis-numerico/tema-6/4/Diagrama2.png)
+
+## Referencias
+
+1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.
+
+2.  R. L. Burden y J. D. Faires, *Análisis numérico*. 7.<sup>a</sup> ed., Thomson, México, 2002.
+
+3.  S. C. Chapra y R. P. Canale, *Métodos numéricos para ingenieros*. 7.<sup>a</sup> ed., McGraw-Hill Interamericana, México, 2015.

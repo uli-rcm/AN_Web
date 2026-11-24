@@ -6,28 +6,31 @@
   import type { PageProps } from "./$types";
 
 	const { data }: PageProps = $props();
+
+	const url = $derived(`https://ulimaths.com/cursos/${data.current.join("/")}/`);
+	const description = $derived(data.subtopic.description || `${data.course.title}: ${data.subtopic.title}`);
 	
 </script>
 
 <svelte:head>
 	<title>Ulimaths – {data.subtopic.title}</title>
 
-	<meta name="description" content="Cursos de matemáticas">
+	<meta name="description" content={description}>
 
-	<link rel="canonical" href="https://ulimaths.com">
+	<link rel="canonical" href={url}>
 
-	<meta property="og:type" content="website">
-	<meta property="og:title" content="Ulimaths">
-	<meta property="og:description" content="Cursos de matemáticas">
-	<meta property="og:url" content="https://ulimaths.com">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="{data.subtopic.title} – Ulimaths">
+	<meta property="og:description" content={description}>
+	<meta property="og:url" content={url}>
 	<meta property="og:image" content="https://ulimaths.com/brand/logo.png">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
 	<meta property="og:site_name" content="Ulimaths">
 
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Ulimaths">
-	<meta name="twitter:description" content="Cursos de matemáticas">
+	<meta name="twitter:title" content="{data.subtopic.title} – Ulimaths">
+	<meta name="twitter:description" content={description}>
 	<meta name="twitter:image" content="https://ulimaths.com/brand/logo.png">
 </svelte:head>
 
@@ -39,9 +42,10 @@
 		<TopicNav
 			tree={data.tree}
 			current={data.current}
+			unit={data.course.unit}
 		/>
 
-		<Content topic={data.topic} subtopic={data.subtopic}/>
+		<Content topic={data.topic} subtopic={data.subtopic} unit={data.course.unit}/>
 
 		<aside>
 			<TOC tableOfContents={data.subtopic.tableOfContents} />
