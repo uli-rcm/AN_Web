@@ -87,7 +87,7 @@
 			</div>
 		</main>
 
-		<Footer slim />
+		<Footer slim centered />
 	</div>
 </div>
 
