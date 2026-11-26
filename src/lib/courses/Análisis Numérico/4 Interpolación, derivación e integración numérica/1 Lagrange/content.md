@@ -188,6 +188,90 @@ Si $X$ tiene rango completo por columnas, $X^T X$ es invertible y despejamos:
 > Si los datos no tienen ruido y buscamos cruzar por ellos (regularmente pocos datos) $\rightarrow$ **Interpolación de Lagrange**.  
 > Si los datos son empíricos y buscamos la tendencia (regularmente muchos datos) $\rightarrow$ **Regresión por Pseudoinversa**.
 
+## Ejercicios resueltos
+
+### Ejercicio 1: interpolación de distintos grados
+
+> **Enunciado.** Complete la siguiente tabla de valores utilizando 5 cifras decimales,
+>
+> | $x$ | $0.00$ | $0.10$ | $0.30$ | $0.60$ |
+> | :---: | :---: | :---: | :---: | :---: |
+> | $f(x) = \operatorname{sen}(x)$ | | | | |
+>
+> después calcule $f_n(0.2)$ con polinomios de interpolación de primero, segundo y tercer grado (no es necesario calcular el polinomio simbólico, solo evalúe en las fórmulas directamente). Adicionalmente, empleando los valores obtenidos con la función original, calcule el error absoluto cometido en cada cálculo.
+
+**Solución.** Con la calculadora en radianes:
+
+| $i$ | $x_i$ | $f(x_i) = \operatorname{sen}(x_i)$ |
+| :---: | :---: | :---: |
+| $0$ | $0.00$ | $0.00000$ |
+| $1$ | $0.10$ | $0.09983$ |
+| $2$ | $0.30$ | $0.29552$ |
+| $3$ | $0.60$ | $0.56464$ |
+
+El polinomio de Lagrange de grado $n$ que pasa por $n+1$ puntos es
+
+$$
+f_n(x) = \sum_{i=0}^{n} L_i(x)\,f(x_i), \qquad L_i(x) = \prod_{\substack{j=0\\ j \neq i}}^{n} \frac{x - x_j}{x_i - x_j}.
+$$
+
+Para que sea una interpolación (y no una extrapolación), el punto $x_d = 0.2$ debe quedar dentro del intervalo de los puntos que se usan. Con un polinomio de grado 1 la única opción es $\{0.1, 0.3\}$; con grado 2 hay dos opciones, y con grado 3 se usan los cuatro puntos.
+
+**Grado 1**, con los puntos $x = 0.1, 0.3$:
+
+$$
+\begin{aligned}
+f_1(0.2) &= \frac{0.2 - 0.3}{0.1 - 0.3}\,(0.09983) \\
+&\quad + \frac{0.2 - 0.1}{0.3 - 0.1}\,(0.29552) \\
+&= 0.19768
+\end{aligned}
+$$
+
+**Grado 2 (opción 1)**, con los puntos $x = 0.0, 0.1, 0.3$:
+
+$$
+\begin{aligned}
+f_2(0.2) &= \frac{0.2 - 0.1}{0.0 - 0.1} \cdot \frac{0.2 - 0.3}{0.0 - 0.3}\,(0.00000) \\
+&\quad + \frac{0.2 - 0.0}{0.1 - 0.0} \cdot \frac{0.2 - 0.3}{0.1 - 0.3}\,(0.09983) \\
+&\quad + \frac{0.2 - 0.0}{0.3 - 0.0} \cdot \frac{0.2 - 0.1}{0.3 - 0.1}\,(0.29552) \\
+&= 0.19834
+\end{aligned}
+$$
+
+**Grado 2 (opción 2)**, con los puntos $x = 0.1, 0.3, 0.6$:
+
+$$
+\begin{aligned}
+f_2(0.2) &= \frac{0.2 - 0.3}{0.1 - 0.3} \cdot \frac{0.2 - 0.6}{0.1 - 0.6}\,(0.09983) \\
+&\quad + \frac{0.2 - 0.1}{0.3 - 0.1} \cdot \frac{0.2 - 0.6}{0.3 - 0.6}\,(0.29552) \\
+&\quad + \frac{0.2 - 0.1}{0.6 - 0.1} \cdot \frac{0.2 - 0.3}{0.6 - 0.3}\,(0.56464) \\
+&= 0.19930
+\end{aligned}
+$$
+
+**Grado 3**, con los puntos $x = 0.0, 0.1, 0.3, 0.6$:
+
+$$
+\begin{aligned}
+f_3(0.2) &= \frac{0.2 - 0.1}{0.0 - 0.1} \cdot \frac{0.2 - 0.3}{0.0 - 0.3} \cdot \frac{0.2 - 0.6}{0.0 - 0.6}\,(0.00000) \\
+&\quad + \frac{0.2 - 0.0}{0.1 - 0.0} \cdot \frac{0.2 - 0.3}{0.1 - 0.3} \cdot \frac{0.2 - 0.6}{0.1 - 0.6}\,(0.09983) \\
+&\quad + \frac{0.2 - 0.0}{0.3 - 0.0} \cdot \frac{0.2 - 0.1}{0.3 - 0.1} \cdot \frac{0.2 - 0.6}{0.3 - 0.6}\,(0.29552) \\
+&\quad + \frac{0.2 - 0.0}{0.6 - 0.0} \cdot \frac{0.2 - 0.1}{0.6 - 0.1} \cdot \frac{0.2 - 0.3}{0.6 - 0.3}\,(0.56464) \\
+&= 0.19866
+\end{aligned}
+$$
+
+**Resultados.** El valor exacto es $\operatorname{sen}(0.2) = 0.19867$.
+
+| Grado | Puntos | $f_n(0.2)$ | Error absoluto $\lvert \operatorname{sen}(0.2) - f_n(0.2) \rvert$ |
+| :---: | :---: | :---: | :---: |
+| 1 | $0.1, 0.3$ | $0.19768$ | $0.00099$ |
+| 2 (opción 1) | $0.0, 0.1, 0.3$ | $0.19834$ | $0.00033$ |
+| 2 (opción 2) | $0.1, 0.3, 0.6$ | $0.19930$ | $0.00063$ |
+| 3 | $0.0, 0.1, 0.3, 0.6$ | $0.19866$ | $0.00001$ |
+
+El error disminuye al aumentar el grado del polinomio y, para un mismo grado, es menor cuando los puntos están más cerca de $x_d$.
+
 ## Referencias
 
 1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.

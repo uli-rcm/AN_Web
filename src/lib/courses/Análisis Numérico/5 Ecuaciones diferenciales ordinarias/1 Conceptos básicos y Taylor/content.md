@@ -91,6 +91,115 @@ Clasifique las siguientes ecuaciones diferenciales, con base en las definiciones
 
 - Después, se deriva y se aplica el paso anterior, tantas veces como sea necesario para obtener todos los coeficientes $y^{(i)}(x_0)$.
 
+## Ejercicios resueltos
+
+### Ejercicio 1: solución analítica y polinomio de Taylor (opción múltiple)
+
+> **Enunciado.** Obtenga la solución analítica de la siguiente ecuación diferencial; posteriormente, aproxime la solución empleando un polinomio de Taylor de segundo grado. Es importante recordar que la serie de Taylor no es un método numérico, sino un método de aproximación de la solución de una EDO cerca de la condición inicial.
+>
+> $$
+> \frac{\mathrm{d}y}{\mathrm{d}x} - \left(0.2x - \cos(x)\right)y = 0, \qquad y(0) = 2, \qquad x_n = 1.0, \quad y_n = ?
+> $$
+>
+> (a) 2.40 &nbsp; (b) 0.00 &nbsp; (c) 1.20 &nbsp; (d) 4.80
+
+**Solución con el polinomio de Taylor.**
+
+1. Se despeja la derivada: $\dfrac{\mathrm{d}y}{\mathrm{d}x} = \left(0.2x - \cos(x)\right)y$.
+
+2. Se plantea el polinomio de segundo grado alrededor de $x_0 = 0$:
+
+   $$
+   y(x) \approx y(x_0) + y'(x_0)(x - x_0) + \frac{y''(x_0)}{2}(x - x_0)^2.
+   $$
+
+3. Se evalúa la EDO en la condición inicial:
+
+   $$
+   y'(x_0) = \left(0.2(0) - \cos(0)\right)(2) = -2.
+   $$
+
+4. Para $y''$ se deriva la EDO con respecto a $x$ (regla del producto):
+
+   $$
+   y''(x) = \left(0.2 + \operatorname{sen}(x)\right)y + \left(0.2x - \cos(x)\right)y',
+   $$
+
+   $$
+   y''(x_0) = \left(0.2 + \operatorname{sen}(0)\right)(2) + \left(0.2(0) - \cos(0)\right)(-2) = 0.4 + 2 = 2.4.
+   $$
+
+5. Se sustituye:
+
+   $$
+   p_2(x) = 2 - 2x + \frac{2.4}{2}x^2 = 1.2x^2 - 2x + 2,
+   \qquad
+   \boxed{p_2(1.0) = 1.2}
+   $$
+
+**Resultado.** $y_n \approx p_2(1.0) = 1.2$: **respuesta (c)**.
+
+**Solución analítica.** La ecuación es de variables separables:
+
+$$
+\int_2^{y} \frac{\mathrm{d}y}{y} = \int_0^{x} \left(0.2x - \cos(x)\right)\mathrm{d}x
+\quad\Longrightarrow\quad
+\ln(y) - \ln(2) = 0.1x^2 - \operatorname{sen}(x),
+$$
+
+$$
+\boxed{y(x) = 2e^{0.1x^2 - \operatorname{sen}(x)}}, \qquad y(1.0) = 2e^{0.1 - \operatorname{sen}(1)} = 0.9528.
+$$
+
+El polinomio de Taylor ($1.2$) se aleja del valor exacto ($0.9528$) porque $x_n = 1$ ya no está cerca de la condición inicial.
+
+> **Las otras opciones** corresponden a errores frecuentes: (a) se obtiene si se olvida dividir $y''(x_0)$ entre $2!$; (b), si solo se usa el polinomio de primer grado, $2 - 2x$; y (d), si se despeja mal la derivada y se usa $y' = -(0.2x - \cos(x))y$.
+
+### Ejercicio 2: clasificación, solución analítica y tabla de errores
+
+> **Enunciado.** Clasifique y obtenga la solución analítica de la siguiente ecuación diferencial. Posteriormente, aproxime la solución empleando un polinomio de Taylor de segundo grado y genere una tabla en la que aparezca el valor de $x$, el valor de la solución analítica, el valor de la aproximación de Taylor y el error, para el intervalo $x_0 \le x \le x_0 + 5h$ (considere $h = 0.5$).
+>
+> $$
+> \frac{\mathrm{d}y}{\mathrm{d}x} - x - 2xy = 0, \qquad y(1) = 3.
+> $$
+
+**Clasificación.** EDO, orden 1, grado 1, lineal, no homogénea (al escribirla como $y' - 2xy = x$, el término independiente es $g(x) = x \neq 0$).
+
+**Polinomio de Taylor.** Con $x_0 = 1$, $y_0 = 3$ y $y' = x + 2xy$:
+
+$$
+y'(1) = 1 + 2(1)(3) = 7, \qquad y'' = 1 + 2y + 2xy', \qquad y''(1) = 1 + 2(3) + 2(1)(7) = 21,
+$$
+
+$$
+p_2(x) = 3 + 7(x - 1) + \frac{21}{2}(x - 1)^2
+\quad\Longrightarrow\quad
+\boxed{p_2(x) = 10.5x^2 - 14x + 6.5}
+$$
+
+**Solución analítica.** La ecuación también es separable: $y' = x(1 + 2y)$, así que
+
+$$
+\int_3^{y} \frac{\mathrm{d}y}{1 + 2y} = \int_1^{x} x\,\mathrm{d}x
+\quad\Longrightarrow\quad
+\frac{1}{2}\ln\left(\frac{1 + 2y}{7}\right) = \frac{x^2 - 1}{2}
+\quad\Longrightarrow\quad
+\boxed{y(x) = \frac{7e^{x^2 - 1} - 1}{2}}
+$$
+
+**Tabla** ($x_0 = 1$, $h = 0.5$):
+
+| $x$ | $y$ analítica | $p_2(x)$ (Taylor) | Error $\lvert y - p_2 \rvert$ |
+| :---: | :---: | :---: | :---: |
+| $1.0$ | $3.0000$ | $3.0000$ | $0.0000$ |
+| $1.5$ | $11.7162$ | $9.1250$ | $2.5912$ |
+| $2.0$ | $69.7994$ | $20.5000$ | $49.2994$ |
+| $2.5$ | $666.4819$ | $37.1250$ | $629.3569$ |
+| $3.0$ | $10432.8530$ | $59.0000$ | $10373.8530$ |
+| $3.5$ | $269079.2192$ | $86.1250$ | $268993.0942$ |
+
+La aproximación de Taylor solo es buena muy cerca de $x_0 = 1$: la solución crece como $e^{x^2}$ y un polinomio de segundo grado no puede seguirla, por lo que el error crece rápidamente al alejarse de la condición inicial. Para obtener buenas aproximaciones en todo el intervalo se usan los métodos numéricos paso a paso (Euler, Runge-Kutta).
+
 ## Referencias
 
 1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.

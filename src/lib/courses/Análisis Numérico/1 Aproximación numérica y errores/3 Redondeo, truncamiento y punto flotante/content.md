@@ -211,6 +211,42 @@ Al limitar un número real a la memoria finita, aplicamos dos técnicas:
 > | Truncamiento (4 Significativas) |         3.141          |        2.718         |
 > | Redondeo (4 Significativas)     |         3.142          |        2.718         |
 
+## Ejercicios resueltos
+
+### Ejercicio 1: conversión de decimal a binario
+
+> **Enunciado.** Convierta el número $28_{10}$ al sistema binario y compruebe el resultado.
+
+**Solución.** En un sistema posicional cada dígito se multiplica por una potencia de la base. En base 10, por ejemplo,
+
+$$
+150_{10} = 1 \cdot 10^2 + 5 \cdot 10^1 + 0 \cdot 10^0,
+$$
+
+y en base 2 los dígitos $B_i \in \{0, 1\}$ multiplican a las potencias $2^0 = 1,\ 2^1 = 2,\ 2^2 = 4,\ 2^3 = 8,\ 2^4 = 16, \dots$
+
+Para convertir de decimal a binario se divide sucesivamente entre 2; cada residuo es un dígito binario, empezando por el de menor peso ($B_0$):
+
+| Dividendo | Cociente | Residuo | Dígito |
+| :---: | :---: | :---: | :---: |
+| $28$ | $14$ | $0$ | $B_0$ |
+| $14$ | $7$ | $0$ | $B_1$ |
+| $7$ | $3$ | $1$ | $B_2$ |
+| $3$ | $1$ | $1$ | $B_3$ |
+| $1$ | $0$ | $1$ | $B_4$ |
+
+Leyendo los residuos de abajo hacia arriba ($B_4 B_3 B_2 B_1 B_0$):
+
+$$
+\boxed{28_{10} = 11100_2}
+$$
+
+**Comprobación.**
+
+$$
+11100_2 = 1 \cdot 2^4 + 1 \cdot 2^3 + 1 \cdot 2^2 + 0 \cdot 2^1 + 0 \cdot 2^0 = 16 + 8 + 4 + 0 + 0 = 28_{10}
+$$
+
 ## Referencias
 
 1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.

@@ -53,6 +53,47 @@ $$
 
 donde $\varepsilon_s$ es la tolerancia preestablecida [3, cap. 3].
 
+## Ejercicios resueltos
+
+### Ejercicio 1: las dos raíces de un polinomio
+
+> **Enunciado.** Aproxime las raíces de $f(x) = x^2 - 2x - 3 = 0$ con el método de Newton-Raphson, redondeando a tres cifras decimales:
+>
+> a) con $x_0 = \sqrt{5} = 2.236$ y $\varepsilon_s = 0.3$;
+>
+> b) con $x_0 = -3$ y $\varepsilon_s = 0.001$.
+
+**Solución.** Como $f'(x) = 2x - 2$, la fórmula de iteración es
+
+$$
+x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)} = x_i - \frac{x_i^2 - 2x_i - 3}{2x_i - 2}.
+$$
+
+**a)** Con $x_0 = 2.236$:
+
+| $i$ | $x_i$ | $\varepsilon_a = \lvert x_i - x_{i-1} \rvert$ |
+| :---: | :---: | :---: |
+| $0$ | $2.236$ | — |
+| $1$ | $3.236$ | $1.000$ |
+| $2$ | $3.012$ | $0.224 \;(<\varepsilon_s)$ |
+| $3$ | $3.000$ | $0.012$ |
+| $4$ | $3.000$ | $0.000$ |
+
+El criterio $\varepsilon_a < 0.3$ se cumple en la iteración 2 ($x_2 \approx 3.012$); dos iteraciones más llevan a $\bar{x} = 3.000$.
+
+**b)** Con $x_0 = -3$:
+
+| $i$ | $x_i$ | $\varepsilon_a = \lvert x_i - x_{i-1} \rvert$ |
+| :---: | :---: | :---: |
+| $0$ | $-3.000$ | — |
+| $1$ | $-1.500$ | $1.500$ |
+| $2$ | $-1.050$ | $0.450$ |
+| $3$ | $-1.001$ | $0.049$ |
+| $4$ | $-1.000$ | $0.001$ |
+| $5$ | $-1.000$ | $0.000$ |
+
+**Resultado.** a) $\bar{x} \approx 3.000$; b) $\bar{x} \approx -1.000$. El valor inicial determina a cuál de las dos raíces converge el método. Compare con el método del punto fijo: con el mismo $x_0 = \sqrt{5}$, $g_1$ llevó a la otra raíz, $-1$.
+
 ## Referencias
 
 1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.

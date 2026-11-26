@@ -84,6 +84,59 @@ es no singular, es decir, si los vectores $\vec{y}, A\vec{y}, \dots, A^{n-1}\vec
 
 - Si el polinomio mínimo de $A$ tiene grado menor que $n$ (por ejemplo, $A = I$), ningún vector $\vec{y}$ cumple la condición y debe emplearse otro método.
 
+## Ejercicios resueltos
+
+### Ejercicio 1: ecuación característica de una matriz de 3 × 3
+
+> **Enunciado.** Obtenga la ecuación característica de la siguiente matriz aplicando el método de Krylov:
+>
+> $$
+> A = \begin{bmatrix} 2 & 2 & 3 \\ -10 & 1 & 2 \\ -2 & 4 & 9 \end{bmatrix}.
+> $$
+
+**Solución.** Como $n = 3$, la ecuación característica es $\lambda^3 + b_1\lambda^2 + b_2\lambda + b_3 = 0$ y, por el teorema de Cayley-Hamilton, los coeficientes cumplen
+
+$$
+\begin{bmatrix} A^2\vec{y} & A\vec{y} & \vec{y} \end{bmatrix}
+\begin{bmatrix} b_1 \\ b_2 \\ b_3 \end{bmatrix} = -A^3\vec{y}.
+$$
+
+Se elige $\vec{y} = (1, 0, 0)^T$ y se calculan las potencias multiplicando cada vector por $A$:
+
+$$
+A\vec{y} = \begin{bmatrix} 2 \\ -10 \\ -2 \end{bmatrix}, \qquad
+A^2\vec{y} = A\left(A\vec{y}\right) = \begin{bmatrix} -22 \\ -34 \\ -62 \end{bmatrix}, \qquad
+A^3\vec{y} = A\left(A^2\vec{y}\right) = \begin{bmatrix} -298 \\ 62 \\ -650 \end{bmatrix}.
+$$
+
+El sistema por resolver es
+
+$$
+\begin{bmatrix} -22 & 2 & 1 \\ -34 & -10 & 0 \\ -62 & -2 & 0 \end{bmatrix}
+\begin{bmatrix} b_1 \\ b_2 \\ b_3 \end{bmatrix} =
+\begin{bmatrix} 298 \\ -62 \\ 650 \end{bmatrix}.
+$$
+
+Las dos últimas ecuaciones solo contienen a $b_1$ y $b_2$:
+
+$$
+\begin{aligned}
+-34b_1 - 10b_2 &= -62, \\
+-62b_1 - 2b_2 &= 650,
+\end{aligned}
+\qquad\Longrightarrow\qquad b_1 = -12, \quad b_2 = 47,
+$$
+
+y de la primera, $b_3 = 298 + 22b_1 - 2b_2 = 298 - 264 - 94 = -60$.
+
+**Resultado.**
+
+$$
+\boxed{\lambda^3 - 12\lambda^2 + 47\lambda - 60 = 0}
+$$
+
+**Valores característicos.** El polinomio se factoriza como $(\lambda - 3)(\lambda - 4)(\lambda - 5)$, de modo que $\lambda_1 = 5$, $\lambda_2 = 4$ y $\lambda_3 = 3$. Como comprobación, $\lambda_1 + \lambda_2 + \lambda_3 = 12 = \operatorname{tr}(A)$ y $\lambda_1\lambda_2\lambda_3 = 60 = \det(A)$.
+
 ## Referencias
 
 1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.

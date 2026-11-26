@@ -379,6 +379,120 @@ $$
 |     $\vdots$     | $\vdots$ |
 | $x_n = x_0 + nh$ |  $y_n$   |
 
+## Ejercicios resueltos
+
+### Ejercicio 1: aceleración con diferencias hacia adelante (opción múltiple)
+
+> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que frena al llegar a una estación. Estima la aceleración del tren en el instante $t = 15\,\mathrm{s}$ con la fórmula de diferencias hacia adelante (dos puntos).
+>
+> | Tiempo $[\mathrm{s}]$ | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
+> | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+> | Velocidad $[\mathrm{m/s}]$ | 190.94 | 137.23 | 93.07 | 63.47 | 33.7 | 29.53 | 0 |
+>
+> ¿Cuál es el valor de la aceleración? (a) $-5.877$ &nbsp; (b) $-5.902$ &nbsp; (c) $-6.11$ &nbsp; (d) $-5.954$
+
+**Solución.** La aceleración es la derivada de la velocidad. La fórmula de dos puntos (polinomio de grado 1) con $x_0 = 15$, $x_1 = 20$ y $h = 5$ es
+
+$$
+p_1'(x) = \frac{y_1 - y_0}{h}
+\quad\Longrightarrow\quad
+a(15) \approx \frac{33.7 - 63.47}{5} = -5.954\ \mathrm{m/s^2}.
+$$
+
+**Resultado.** $a(15) \approx -5.954\ \mathrm{m/s^2}$: **respuesta (d)**.
+
+### Ejercicio 2: aceleración en el último instante (opción múltiple)
+
+> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que frena al llegar a una estación. Estima la aceleración del tren en el instante $t = 30\,\mathrm{s}$ con la única fórmula de tres puntos aplicable.
+>
+> | Tiempo $[\mathrm{s}]$ | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
+> | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+> | Velocidad $[\mathrm{m/s}]$ | 193.35 | 130.53 | 114.05 | 61.38 | 53.02 | 17.62 | 0 |
+>
+> ¿Cuál es el valor de la aceleración? (a) $-1.848$ &nbsp; (b) $-1.686$ &nbsp; (c) $-1.679$ &nbsp; (d) $-1.746$
+
+**Solución.** Como $t = 30$ es el último dato, la única fórmula de tres puntos posible usa $t = 20, 25, 30$ ($x_0 = 20$, $h = 5$):
+
+| $k$ | $x_k$ | $y_k$ |
+| :---: | :---: | :---: |
+| $0$ | $20$ | $53.02$ |
+| $1$ | $25$ | $17.62$ |
+| $2$ | $30$ | $0$ |
+
+Con $k = \dfrac{30 - 20}{5} = 2$, la fórmula de grado 2 queda
+
+$$
+p_2'(x) = \frac{1}{h}\left[y_1 - y_0 + \frac{2k-1}{2}\left(y_2 - 2y_1 + y_0\right)\right],
+$$
+
+$$
+a(30) \approx \frac{1}{5}\left[17.62 - 53.02 + \frac{3}{2}\left(0 - 2(17.62) + 53.02\right)\right] = -1.746\ \mathrm{m/s^2}.
+$$
+
+**Resultado.** $a(30) \approx -1.746\ \mathrm{m/s^2}$: **respuesta (d)**. Es la fórmula de diferencias hacia atrás de tres puntos, $\frac{y_0 - 4y_1 + 3y_2}{2h}$.
+
+### Ejercicio 3: primera y segunda derivadas a partir de una tabla
+
+> **Enunciado.** Para la función definida por la siguiente tabla:
+>
+> | $x$ | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 | 1.2 |
+> | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+> | $y = f(x)$ | 0.938 | 0.864 | 0.832 | 0.867 | 1.000 | 1.300 |
+>
+> a) Aproxime la primera derivada en el punto $x = 0.7$, utilizando fórmulas de derivación limitadas a primeras, segundas y terceras diferencias (todas las formas posibles de manera que sea una interpolación).
+>
+> b) Aproxime la segunda derivada en el punto $x = 1.1$, utilizando fórmulas de derivación limitadas a terceras diferencias.
+
+**Tabla de diferencias** ($h = 0.2$):
+
+| $x$ | $y$ | $\Delta y$ | $\Delta^2 y$ | $\Delta^3 y$ |
+| :---: | :---: | :---: | :---: | :---: |
+| $0.2$ | $0.938$ | $-0.074$ | $0.042$ | $0.025$ |
+| $0.4$ | $0.864$ | $-0.032$ | $0.067$ | $0.031$ |
+| $0.6$ | $0.832$ | $0.035$ | $0.098$ | $0.069$ |
+| $0.8$ | $0.867$ | $0.133$ | $0.167$ |  |
+| $1.0$ | $1.000$ | $0.300$ |  |  |
+| $1.2$ | $1.300$ |  |  |  |
+
+**a)** Para que sea interpolación, $x = 0.7$ debe quedar dentro de los puntos usados. Con $k = \dfrac{0.7 - x_0}{0.2}$, las fórmulas son
+
+$$
+\begin{aligned}
+p_1'(x) &= \frac{1}{h}\,\Delta y_0, \\
+p_2'(x) &= \frac{1}{h}\left[\Delta y_0 + \frac{2k-1}{2}\Delta^2 y_0\right], \\
+p_3'(x) &= \frac{1}{h}\left[\Delta y_0 + \frac{2k-1}{2}\Delta^2 y_0 + \frac{3k^2 - 6k + 2}{6}\Delta^3 y_0\right].
+\end{aligned}
+$$
+
+Por ejemplo, con grado 2 y $x_0 = 0.4$ ($k = 1.5$):
+
+$$
+p_2'(0.7) = \frac{1}{0.2}\left[0.832 - 0.864 + \frac{2(1.5) - 1}{2}\left(0.867 - 2(0.832) + 0.864\right)\right] = 0.175.
+$$
+
+Todas las formas posibles:
+
+| Grado | Puntos | $x_0$ | $k$ | $f'(0.7)$ |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | $0.6, 0.8$ | $0.6$ | $0.5$ | $0.1750$ |
+| 2 | $0.4, 0.6, 0.8$ | $0.4$ | $1.5$ | $0.1750$ |
+| 2 | $0.6, 0.8, 1.0$ | $0.6$ | $0.5$ | $0.1750$ |
+| 3 | $0.2, 0.4, 0.6, 0.8$ | $0.2$ | $2.5$ | $0.1698$ |
+| 3 | $0.4, 0.6, 0.8, 1.0$ | $0.4$ | $1.5$ | $0.1685$ |
+| 3 | $0.6, 0.8, 1.0, 1.2$ | $0.6$ | $0.5$ | $0.1606$ |
+
+**Resultado a).** Las aproximaciones van de $0.161$ a $0.175$. La más confiable es la de grado 3 con $x_0 = 0.4$, porque el punto $x = 0.7$ queda en el centro de los datos: $f'(0.7) \approx 0.168$. Tomando ese valor como referencia, la aproximación de grado 2 ($0.175$) tiene un error de $\lvert 0.168 - 0.175 \rvert = 0.007$.
+
+**b)** Para la segunda derivada con terceras diferencias se necesitan cuatro puntos que contengan a $x = 1.1$; la única opción es $x = 0.6, 0.8, 1.0, 1.2$ ($x_0 = 0.6$, $k = \frac{1.1 - 0.6}{0.2} = 2.5$), con $\Delta^2 y_0 = 0.098$ y $\Delta^3 y_0 = 0.069$:
+
+$$
+p_3''(x) = \frac{1}{h^2}\left[\Delta^2 y_0 + (k - 1)\Delta^3 y_0\right]
+\quad\Longrightarrow\quad
+p_3''(1.1) = \frac{1}{0.2^2}\left[0.098 + (2.5 - 1)(0.069)\right] = 5.038.
+$$
+
+**Resultado b).** $f''(1.1) \approx 5.038$. Como la función solo se conoce por la tabla, no hay un valor exacto con el cual comparar.
+
 ## Referencias
 
 1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.

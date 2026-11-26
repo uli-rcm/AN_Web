@@ -606,6 +606,139 @@ $$
 
 La expresión anterior se conoce como **fórmula de Simpson 3/8 compuesta** y se requiere que $n$ sea múltiplo de 3.
 
+## Ejercicios resueltos
+
+### Ejercicio 1: la integral gaussiana
+
+> **Enunciado.** La función $e^{-x^2}$ no tiene una antiderivada elemental (no se puede integrar con el cambio $u = -x^2$, porque faltaría el factor $-2x\,\mathrm{d}x$). Demuestre, sin embargo, que
+>
+> $$
+> I = \int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}.
+> $$
+
+**Solución.** Se calcula $I^2$, escribiendo la segunda integral con otra variable de integración:
+
+$$
+I^2 = \left(\int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x\right)\left(\int_{-\infty}^{\infty} e^{-y^2}\,\mathrm{d}y\right)
+= \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{-(x^2 + y^2)}\,\mathrm{d}x\,\mathrm{d}y.
+$$
+
+La región de integración es todo el plano. En coordenadas polares, $x^2 + y^2 = r^2$, el elemento de área es $\mathrm{d}A = \mathrm{d}x\,\mathrm{d}y = r\,\mathrm{d}r\,\mathrm{d}\theta$ (un arco de longitud $\mathrm{d}s = r\,\mathrm{d}\theta$ por un ancho $\mathrm{d}r$), con $r \in [0, \infty)$ y $\theta \in [0, 2\pi]$:
+
+$$
+I^2 = \int_{0}^{2\pi}\int_{0}^{\infty} e^{-r^2}\,r\,\mathrm{d}r\,\mathrm{d}\theta.
+$$
+
+Ahora el factor $r$ sí permite el cambio de variable $u = -r^2$, $\mathrm{d}u = -2r\,\mathrm{d}r$:
+
+$$
+I^2 = -\frac{1}{2}\int_{0}^{2\pi}\int_{0}^{\infty} e^{-r^2}(-2r)\,\mathrm{d}r\,\mathrm{d}\theta
+= -\frac{1}{2}\int_{0}^{2\pi} \Big[e^{-r^2}\Big]_{0}^{\infty}\,\mathrm{d}\theta
+= -\frac{1}{2}\int_{0}^{2\pi} (0 - 1)\,\mathrm{d}\theta
+= \frac{1}{2}\int_{0}^{2\pi} \mathrm{d}\theta = \pi.
+$$
+
+**Resultado.** $I^2 = \pi$ y, como $I > 0$,
+
+$$
+\boxed{\int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}}
+$$
+
+Este resultado es excepcional: para una integral definida de $e^{-x^2}$ en un intervalo finito, como $\int_0^1 e^{-x^2}\,\mathrm{d}x$, no hay una expresión cerrada y se necesita la integración numérica.
+
+### Ejercicio 2: distancia recorrida con la regla trapecial (opción múltiple)
+
+> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que frena al llegar a una estación. Estima la distancia que el tren recorre en el intervalo de tiempo $[0, 15]$ usando un esquema trapecial.
+>
+> | Tiempo $[\mathrm{s}]$ | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
+> | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+> | Velocidad $[\mathrm{m/s}]$ | 106.55 | 92.01 | 75.05 | 61.22 | 20.85 | 6.12 | 0 |
+>
+> ¿Cuál es el valor de la distancia recorrida por el tren? (a) 1254.614 &nbsp; (b) 1254.542 &nbsp; (c) 1254.635 &nbsp; (d) 1254.725
+
+**Solución.** La distancia es la integral de la velocidad, $d = \int_{t_0}^{t_f} v(t)\,\mathrm{d}t$. En $[0, 15]$ hay $n = 3$ subintervalos con $h = 5$ ($y_0 = 106.55$, $y_1 = 92.01$, $y_2 = 75.05$, $y_3 = 61.22$). Con la regla trapecial compuesta:
+
+$$
+\int_{x_0}^{x_n} f(x)\,\mathrm{d}x \approx \frac{h}{2}\left[y_0 + y_n + 2\sum_{i=1}^{n-1} y_i\right]
+= \frac{5}{2}\left[106.55 + 61.22 + 2(92.01 + 75.05)\right] = 1254.725.
+$$
+
+**Resultado.** $d \approx 1254.725\ \mathrm{m}$: **respuesta (d)**.
+
+### Ejercicio 3: Simpson 1/3 con $n = 6$ (opción múltiple)
+
+> **Enunciado.** Evalúe la siguiente integral utilizando la fórmula de integración Simpson 1/3, tomando $n = 6$:
+>
+> $$
+> \int_3^7 \left(2.2\operatorname{sen}(x) - \ln(x)\right)\mathrm{d}x
+> $$
+>
+> (a) $-10.012$ &nbsp; (b) $-10.167$ &nbsp; (c) $-10.185$ &nbsp; (d) $-10.173$
+
+**Solución.** $h = \dfrac{b - a}{n} = \dfrac{7 - 3}{6} = \dfrac{2}{3}$. Con la calculadora en radianes y redondeo a tres cifras decimales:
+
+| $i$ | $x_i$ | $y_i = f(x_i)$ |
+| :---: | :---: | :---: |
+| $0$ | $3.000$ | $-0.788$ |
+| $1$ | $3.667$ | $-2.402$ |
+| $2$ | $4.333$ | $-3.510$ |
+| $3$ | $5.000$ | $-3.719$ |
+| $4$ | $5.667$ | $-3.007$ |
+| $5$ | $6.333$ | $-1.736$ |
+| $6$ | $7.000$ | $-0.501$ |
+
+Para $n$ par,
+
+$$
+\int_{x_0}^{x_n} f(x)\,\mathrm{d}x \approx \frac{h}{3}\left[y_0 + y_n + 4\sum y_{\text{impar}} + 2\sum y_{\text{par}}\right],
+$$
+
+$$
+\int_3^7 f(x)\,\mathrm{d}x \approx \frac{2/3}{3}\Big[-0.788 + (-0.501) + 4\left(-2.402 -3.719 -1.736\right) + 2\left(-3.510 -3.007\right)\Big] = -10.167.
+$$
+
+**Resultado.** $\displaystyle\int_3^7 f(x)\,\mathrm{d}x \approx -10.167$: **respuesta (b)**. El valor exacto de la integral es $-10.162$.
+
+> **Las otras opciones** corresponden a errores frecuentes: (a) es la regla trapecial con $n = 6$, (c) es Simpson 1/3 con $n = 4$ y (d) es Simpson 3/8 con $n = 6$.
+
+### Ejercicio 4: combinación de reglas (opción múltiple)
+
+> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que frena al llegar a una estación. Estima la distancia que el tren recorre en el intervalo de tiempo $[0, 30]$ combinando los esquemas Trapecial, Simpson 1/3 y Simpson 3/8, en ese orden.
+>
+> | Tiempo $[\mathrm{s}]$ | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
+> | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+> | Velocidad $[\mathrm{m/s}]$ | 100.64 | 97.02 | 61.38 | 48.93 | 20.15 | 13.46 | 0 |
+>
+> ¿Cuál es el valor de la distancia recorrida por el tren? (a) 1427.4 &nbsp; (b) 1427.26 &nbsp; (c) 1427.272 &nbsp; (d) 1427.221
+
+**Solución.** Hay $n = 6$ subintervalos con $h = 5$. La regla trapecial usa un subintervalo, Simpson 1/3 dos y Simpson 3/8 tres, así que se reparten así: $[0, 5]$, $[5, 15]$ y $[15, 30]$.
+
+Trapecial en $[0, 5]$:
+
+$$
+\int_0^5 v\,\mathrm{d}t \approx \frac{h}{2}\left[y_0 + y_1\right] = \frac{5}{2}\left[100.64 + 97.02\right] = 494.15.
+$$
+
+Simpson 1/3 en $[5, 15]$:
+
+$$
+\int_5^{15} v\,\mathrm{d}t \approx \frac{h}{3}\left[y_0 + 4y_1 + y_2\right] = \frac{5}{3}\left[97.02 + 4(61.38) + 48.93\right] = 652.45.
+$$
+
+Simpson 3/8 en $[15, 30]$:
+
+$$
+\int_{15}^{30} v\,\mathrm{d}t \approx \frac{3h}{8}\left[y_0 + 3y_1 + 3y_2 + y_3\right] = \frac{3(5)}{8}\left[48.93 + 3(20.15) + 3(13.46) + 0\right] = 280.8.
+$$
+
+**Resultado.**
+
+$$
+d \approx 494.15 + 652.45 + 280.8 = 1427.4\ \mathrm{m}
+$$
+
+**Respuesta (a).**
+
 ## Referencias
 
 1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.

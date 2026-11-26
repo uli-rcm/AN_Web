@@ -264,6 +264,82 @@ $$
 x_i = \frac{d_i - \sum_{k=i+1}^{n}u_{ik}x_k}{u_{ii}}.
 $$
 
+## Ejercicios resueltos
+
+### Ejercicio 1: una descomposición, dos sistemas
+
+> **Enunciado.** Resuelva los siguientes sistemas de ecuaciones con la descomposición LU de Doolittle, redondeando a tres cifras decimales:
+>
+> $$
+> \text{a)}\;
+> \begin{bmatrix} 2 & -5 & 3 \\ 4 & 6 & 8 \\ 5 & 5 & -2 \end{bmatrix} \vec{x} = \begin{bmatrix} 19 \\ 5 \\ 17 \end{bmatrix},
+> \qquad
+> \text{b)}\;
+> \begin{bmatrix} 2 & -5 & 3 \\ 4 & 6 & 8 \\ 5 & 5 & -2 \end{bmatrix} \vec{x} = \begin{bmatrix} 9.5 \\ 2.5 \\ 8.5 \end{bmatrix}.
+> $$
+
+**Solución.** Los dos sistemas tienen la misma matriz $A$, así que la descomposición $A = LU$ se calcula una sola vez y se reutiliza. En la forma de Doolittle, $L$ tiene unos en la diagonal:
+
+$$
+\begin{aligned}
+u_{11} &= 2, \quad u_{12} = -5, \quad u_{13} = 3, \\
+l_{21} &= \frac{a_{21}}{u_{11}} = \frac{4}{2} = 2.000, \qquad l_{31} = \frac{a_{31}}{u_{11}} = \frac{5}{2} = 2.500, \\
+u_{22} &= a_{22} - l_{21}u_{12} = 6 - (2)(-5) = 16.000, \qquad u_{23} = a_{23} - l_{21}u_{13} = 8 - (2)(3) = 2.000, \\
+l_{32} &= \frac{a_{32} - l_{31}u_{12}}{u_{22}} = \frac{5 - (2.5)(-5)}{16} = 1.094, \\
+u_{33} &= a_{33} - l_{31}u_{13} - l_{32}u_{23} = -2 - (2.5)(3) - (1.094)(2) = -11.688.
+\end{aligned}
+$$
+
+$$
+L = \left[\begin{array}{ccc}1 & 0 & 0 \\ 2 & 1 & 0 \\ 2.500 & 1.094 & 1\end{array}\right], \qquad U = \left[\begin{array}{ccc}2 & -5 & 3 \\ 0 & 16 & 2 \\ 0 & 0 & -11.688\end{array}\right]
+$$
+
+**a)** Sustitución hacia adelante, $L\vec{y} = \vec{b}_{a}$:
+
+$$
+\begin{aligned}
+y_1 &= 19, \\
+y_2 &= 5 - (2)(19) = -33, \\
+y_3 &= 17 - (2.500)(19) - (1.094)(-33) = 5.602.
+\end{aligned}
+$$
+
+Sustitución hacia atrás, $U\vec{x} = \vec{y}$:
+
+$$
+\begin{aligned}
+x_3 &= \frac{5.602}{-11.688} = -0.479, \\
+x_2 &= \frac{-33 - (2)(-0.479)}{16} = -2.003, \\
+x_1 &= \frac{19 - (-5)(-2.003) - (3)(-0.479)}{2} = 5.211.
+\end{aligned}
+$$
+
+**Resultado a).** $\vec{x} \approx \begin{bmatrix}5.211 \\ -2.003 \\ -0.479\end{bmatrix}$.
+
+**b)** Sustitución hacia adelante, $L\vec{y} = \vec{b}_{b}$:
+
+$$
+\begin{aligned}
+y_1 &= 9.500, \\
+y_2 &= 2.500 - (2)(9.500) = -16.500, \\
+y_3 &= 8.500 - (2.500)(9.500) - (1.094)(-16.500) = 2.801.
+\end{aligned}
+$$
+
+Sustitución hacia atrás, $U\vec{x} = \vec{y}$:
+
+$$
+\begin{aligned}
+x_3 &= \frac{2.801}{-11.688} = -0.240, \\
+x_2 &= \frac{-16.500 - (2)(-0.240)}{16} = -1.001, \\
+x_1 &= \frac{9.500 - (-5)(-1.001) - (3)(-0.240)}{2} = 2.608.
+\end{aligned}
+$$
+
+**Resultado b).** $\vec{x} \approx \begin{bmatrix}2.608 \\ -1.001 \\ -0.240\end{bmatrix}$.
+
+> **Observación.** El vector del inciso b) es la mitad del vector del inciso a), por lo que la solución exacta también es la mitad: $\vec{x}_b = \frac{1}{2}\vec{x}_a = (2.60561\ldots,\ -1.00134\ldots,\ -0.23930\ldots)^T$. La diferencia en la tercera cifra decimal de $x_1$ y $x_3$ proviene del redondeo de $l_{32} = 1.09375$ a $1.094$. Esta es la ventaja de la descomposición LU: con $L$ y $U$ ya calculadas, cada nuevo vector $\vec{b}$ solo requiere las dos sustituciones.
+
 ## Referencias
 
 1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.

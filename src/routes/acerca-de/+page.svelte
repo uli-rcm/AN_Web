@@ -94,6 +94,15 @@
 <style lang="less">
 	@import (reference) "../../lib/styles/vars.less";
 
+	// Altura del encabezado fijo (logo de 2em + relleno de .75em arriba y abajo)
+	@navAlto: 3.5rem;
+
+	// Al saltar a #semblanza o #publicaciones, el título no queda debajo del encabezado
+	section
+	{
+		scroll-margin-top: calc(@navAlto + 1em);
+	}
+
 	.wrapper
 	{
 		display: flex;
@@ -135,7 +144,7 @@
 
 		.desktop({
 			position: sticky;
-			top: @pad;
+			top: calc(@navAlto + @pad);
 			align-self: start;
 			align-items: flex-start;
 			text-align: left;

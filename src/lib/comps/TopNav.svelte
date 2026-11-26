@@ -52,6 +52,11 @@
 	{
 		.shadow();
 
+		// El encabezado queda fijo arriba en las páginas que se desplazan completas
+		// (inicio y «Acerca de»); en las de los cursos solo se desplaza el contenido.
+		position: sticky;
+		top: 0;
+
 		display: flex;
 		justify-content: center;
 

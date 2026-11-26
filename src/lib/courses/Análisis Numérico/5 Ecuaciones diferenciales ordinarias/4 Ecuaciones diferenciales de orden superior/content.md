@@ -164,6 +164,87 @@ si $A(t)$ está acotada, pero es una condición muy restrictiva para sistemas no
 
 Existen otros teoremas de existencia global de soluciones que son menos restrictivos. Sin embargo, los conceptos presentados son suficientes para ofrecer un panorama global del problema.
 
+## Ejercicios resueltos
+
+### Ejercicio 1: cuestionario sobre existencia, unicidad y variables de estado
+
+> **1.** ¿Qué significa que la ecuación diferencial sea un campo vectorial?
+
+Una EDO $\dot{\vec{x}} = \vec{f}(t, \vec{x})$ asigna a cada punto $(t, \vec{x})$ un vector: la velocidad (o la pendiente) que debe tener ahí cualquier solución que pase por ese punto. La función $\vec{f}$ es, por lo tanto, un campo vectorial, y resolver la EDO equivale a encontrar las curvas que en cada uno de sus puntos son tangentes al campo (sus trayectorias o curvas integrales). Los métodos numéricos siguen ese campo paso a paso.
+
+> **2.** Dadas las siguientes funciones, argumente si son localmente Lipschitz en $x$ en el intervalo proporcionado.
+
+Una función es Lipschitz en un conjunto si existe $L$ tal que $\lvert f(x) - f(y) \rvert \le L\lvert x - y \rvert$; cuando $f$ es derivable, basta con que $\lvert f'(x) \rvert$ esté acotada en el conjunto.
+
+- $f(x) = \lvert x \rvert$ en $[-1, 1]$: **sí**. Aunque no es derivable en $x = 0$, sus pendientes son $f'(x) = -1$ para $x < 0$ y $f'(x) = 1$ para $x > 0$, y por la desigualdad del triángulo $\big\lvert \lvert x \rvert - \lvert y \rvert \big\rvert \le \lvert x - y \rvert$, con $L = 1$.
+- $f(x) = \sqrt{x}$ en $[0, 1)$: **no**. $f'(x) = \dfrac{1}{2\sqrt{x}} \to \infty$ cuando $x \to 0^+$; por ejemplo, $\dfrac{\lvert \sqrt{x} - \sqrt{0} \rvert}{\lvert x - 0 \rvert} = \dfrac{1}{\sqrt{x}}$ no está acotado cerca de $0$.
+- $f(x) = x^3$ en $(1, 2)$: **sí**. $\lvert f'(x) \rvert = 3x^2 < 12$, así que $L = 12$.
+- $f(x) = e^x$ en $(-10, 10)$: **sí**. $\lvert f'(x) \rvert = e^x < e^{10}$, así que $L = e^{10}$.
+
+> **3.** ¿Cuáles de las siguientes funciones son globalmente Lipschitz (en todo $\mathbb{R}$)?
+
+- $f(x) = \operatorname{sen}(x)$: **sí**, $\lvert \cos(x) \rvert \le 1$, con $L = 1$.
+- $f(x) = x^3$: **no**, $3x^2$ no está acotada en $\mathbb{R}$.
+- $f(x) = \arctan(x)$: **sí**, $\left\lvert \dfrac{1}{1 + x^2} \right\rvert \le 1$, con $L = 1$.
+- $f(x) = e^x$: **no**, su derivada $e^x$ crece sin límite cuando $x \to \infty$. Es localmente Lipschitz (en cualquier intervalo acotado), pero no globalmente.
+
+> **4.** ¿Qué significa existencia y unicidad de soluciones?
+
+Para el problema de valor inicial $\dot{\vec{x}} = \vec{f}(t, \vec{x})$, $\vec{x}(t_0) = \vec{x}_0$, **existencia** significa que hay al menos una función que satisface la ecuación y la condición inicial en algún intervalo que contiene a $t_0$; **unicidad** significa que esa función es la única. El teorema de existencia y unicidad (Picard-Lindelöf) garantiza ambas si $\vec{f}$ es continua en $t$ y localmente Lipschitz en $\vec{x}$; si además es globalmente Lipschitz, la solución existe en todo el intervalo de interés.
+
+> **5.** ¿Por qué es importante analizar la existencia y unicidad de una solución?
+
+Porque un método numérico siempre produce números, aunque el problema no tenga solución o tenga varias. Si la solución no existe en todo el intervalo (por ejemplo, $\dot{x} = x^2$, $x(0) = 1$, cuya solución $x = \frac{1}{1 - t}$ se va a infinito en $t = 1$), los valores calculados después de ese punto no tienen sentido; y si no es única, el método puede seguir cualquiera de las soluciones según el redondeo o el tamaño de paso. Además, en un modelo físico la unicidad expresa que el sistema es determinista: las mismas condiciones iniciales producen el mismo comportamiento.
+
+> **6.** ¿Existe solución única de las ecuaciones diferenciales en el intervalo proporcionado?
+>
+> a) $\dot{x} - \operatorname{sen}(x) = 0$, $x(0) = 0$, en el intervalo $t \in [0, 2\pi]$.
+>
+> b) $y' - \sqrt{y} = 0$, $y(0) = 0$, en el intervalo $x \in [0, 1]$.
+
+a) **Sí.** $f(x) = \operatorname{sen}(x)$ es globalmente Lipschitz ($L = 1$), así que la solución existe y es única en todo el intervalo: es $x(t) = 0$.
+
+b) **No.** $f(y) = \sqrt{y}$ no es Lipschitz en $y = 0$, de modo que el teorema no garantiza la unicidad, y en efecto hay más de una solución: $y(x) = 0$ y $y(x) = \dfrac{x^2}{4}$ cumplen la ecuación y la condición inicial.
+
+> **7.** Clasifique y represente en variables de estado las siguientes ecuaciones diferenciales sujetas a condiciones iniciales.
+>
+> a) $5\dfrac{\mathrm{d}^2P}{\mathrm{d}T^2} - P^2T\dfrac{\mathrm{d}P}{\mathrm{d}T} - 2\operatorname{sen}(T) = 0$, con $P(0) = 1$, $\left.\dfrac{\mathrm{d}P}{\mathrm{d}T}\right|_{T=0} = 2$.
+>
+> b) $-3t\dddot{x} + e^{-t}\ddot{x} + \dot{x} + \operatorname{sen}(t)x - 4\cos(tx) = 0$, con $\ddot{x}(1) = 0$, $\dot{x}(1) = 0$, $x(1) = 2$.
+
+**a) Clasificación:** EDO, orden 2, grado 1, no lineal (por el producto $P^2\,\frac{\mathrm{d}P}{\mathrm{d}T}$).
+
+Variable dependiente $P$, variable independiente $T$ (se renombra $t = T$). Como el orden es 2, se definen dos variables de estado, $x_1 = P$ y $x_2 = P'$, y se despeja la derivada de mayor orden:
+
+$$
+P'' = \frac{1}{5}\left(P^2TP' + 2\operatorname{sen}(T)\right)
+\quad\Longrightarrow\quad
+\begin{cases}
+\dot{x}_1 = x_2, \\
+\dot{x}_2 = \dfrac{1}{5}\left(x_1^2\,t\,x_2 + 2\operatorname{sen}(t)\right),
+\end{cases}
+$$
+
+$$
+\dot{\vec{x}} = \begin{bmatrix} x_2 \\ \dfrac{1}{5}\left(x_1^2\,t\,x_2 + 2\operatorname{sen}(t)\right) \end{bmatrix} = \vec{f}(t, \vec{x}),
+\qquad
+\vec{x}_0 = \begin{bmatrix} P(0) \\ P'(0) \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \quad t_0 = 0.
+$$
+
+**b) Clasificación:** EDO, orden 3, grado 1, no lineal (por el término $\cos(tx)$).
+
+Con $x_1 = x$, $x_2 = \dot{x}$ y $x_3 = \ddot{x}$, se despeja la derivada de mayor orden:
+
+$$
+\dddot{x} = \frac{1}{3t}\left(e^{-t}\ddot{x} + \dot{x} + \operatorname{sen}(t)x - 4\cos(tx)\right)
+\quad\Longrightarrow\quad
+\dot{\vec{x}} = \begin{bmatrix} x_2 \\ x_3 \\ \dfrac{1}{3t}\left(e^{-t}x_3 + x_2 + \operatorname{sen}(t)x_1 - 4\cos(tx_1)\right) \end{bmatrix},
+$$
+
+$$
+\vec{x}_0 = \begin{bmatrix} x(1) \\ \dot{x}(1) \\ \ddot{x}(1) \end{bmatrix} = \begin{bmatrix} 2 \\ 0 \\ 0 \end{bmatrix}, \quad t_0 = 1.
+$$
+
 ## Referencias
 
 1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.

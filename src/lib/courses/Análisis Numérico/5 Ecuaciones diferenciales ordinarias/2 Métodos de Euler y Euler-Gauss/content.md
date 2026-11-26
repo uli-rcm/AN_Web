@@ -127,6 +127,75 @@ $$
 
 La expresión (3) se conoce como **método de Euler-Gauss**.
 
+## Ejercicios resueltos
+
+### Ejercicio 1: método de Euler (opción múltiple)
+
+> **Enunciado.** Resuelva la siguiente ecuación diferencial sujeta a las condiciones iniciales, empleando el método numérico de Euler en el intervalo $0 \le x \le 5h$ (considere $h = 0.1$). Determine el valor de $y_5$ para $x = 0.5$. Redondee a cuatro cifras decimales.
+>
+> $$
+> \frac{\mathrm{d}y}{\mathrm{d}x} + \left(2 - \frac{1.4}{x + 1}\right)y = 0, \qquad y(0) = 4
+> $$
+>
+> (a) 2.6109 &nbsp; (b) 2.4406 &nbsp; (c) 2.5103 &nbsp; (d) 2.5397
+
+**Solución.** Se despeja la derivada, $y' = f(x, y) = -\left(2 - \dfrac{1.4}{x + 1}\right)y$, y se aplica
+
+$$
+\begin{cases}
+y_{i+1} = y_i + h\,f(x_i, y_i) = y_i - 0.1\left(2 - \dfrac{1.4}{x_i + 1}\right)y_i, \\
+x_{i+1} = x_i + 0.1.
+\end{cases}
+$$
+
+Por ejemplo, $y_1 = 4 - 0.1\left(2 - \frac{1.4}{0 + 1}\right)(4) = 3.7600$.
+
+| $i$ | $x_i$ | $y_i$ | $y_{i+1}$ |
+| :---: | :---: | :---: | :---: |
+| $0$ | $0.0$ | $4.0000$ | $3.7600$ |
+| $1$ | $0.1$ | $3.7600$ | $3.4865$ |
+| $2$ | $0.2$ | $3.4865$ | $3.1960$ |
+| $3$ | $0.3$ | $3.1960$ | $2.9010$ |
+| $4$ | $0.4$ | $2.9010$ | $2.6109$ |
+
+**Resultado.** $y_5 = y(0.5) \approx 2.6109$: **respuesta (a)**. La solución exacta es $y = 4e^{-2x}(x + 1)^{1.4}$, con $y(0.5) = 2.5959$; el error de Euler ($0.015$) es del orden de $h$.
+
+### Ejercicio 2: método de Euler-Gauss (opción múltiple)
+
+> **Enunciado.** Resuelva la siguiente ecuación diferencial sujeta a las condiciones iniciales, empleando el método numérico de Euler-Gauss en el intervalo $0 \le x \le 5h$ (considere $h = 0.1$). Determine el valor de $y_5$ para $x = 0.5$. Redondee a cuatro cifras decimales.
+>
+> $$
+> \frac{\mathrm{d}y}{\mathrm{d}x} + \left(-0.4\operatorname{sen}(x) + e^{-x}\right)y = 0, \qquad y(0) = 4
+> $$
+>
+> (a) 2.6418 &nbsp; (b) 3.0200 &nbsp; (c) 2.8339 &nbsp; (d) 2.7515
+
+**Solución.** $y' = f(x, y) = \left(0.4\operatorname{sen}(x) - e^{-x}\right)y$. El método de Euler-Gauss primero predice con Euler y después corrige con el promedio de las pendientes:
+
+$$
+\begin{cases}
+{y_{i+1}}_E = y_i + 0.1\left(0.4\operatorname{sen}(x_i) - e^{-x_i}\right)y_i, \\
+x_{i+1} = x_i + 0.1, \\
+y_{i+1} = y_i + \dfrac{0.1}{2}\left[\left(0.4\operatorname{sen}(x_i) - e^{-x_i}\right)y_i + \left(0.4\operatorname{sen}(x_{i+1}) - e^{-x_{i+1}}\right){y_{i+1}}_E\right].
+\end{cases}
+$$
+
+Por ejemplo, en la primera iteración ${y_1}_E = 4 + 0.1\left(0.4\operatorname{sen}(0) - e^{0}\right)(4) = 3.6000$ y
+
+$$
+y_1 = 4 + \frac{0.1}{2}\left[\left(0.4\operatorname{sen}(0) - e^{0}\right)(4) + \left(0.4\operatorname{sen}(0.1) - e^{-0.1}\right)(3.6)\right] = 3.6443.
+$$
+
+| $i$ | $x_i$ | $y_i$ | ${y_{i+1}}_E$ | $y_{i+1}$ |
+| :---: | :---: | :---: | :---: | :---: |
+| $0$ | $0.0$ | $4.0000$ | $3.6000$ | $3.6443$ |
+| $1$ | $0.1$ | $3.6443$ | $3.3291$ | $3.3636$ |
+| $2$ | $0.2$ | $3.3636$ | $3.1149$ | $3.1423$ |
+| $3$ | $0.3$ | $3.1423$ | $2.9467$ | $2.9687$ |
+| $4$ | $0.4$ | $2.9687$ | $2.8159$ | $2.8339$ |
+
+**Resultado.** $y_5 = y(0.5) \approx 2.8339$: **respuesta (c)**. La solución exacta es $y(0.5) = 2.8343$: la corrección de Euler-Gauss reduce mucho el error respecto al método de Euler.
+
 ## Referencias
 
 1.  R. Iriarte V. Balderrama, *Métodos numéricos*. Trillas, México, 2007.
