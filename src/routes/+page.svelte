@@ -6,6 +6,9 @@
 	const { data }: PageProps = $props();
 
 	const description = "Cursos de Análisis Numérico y Programación de Métodos Numéricos: teoría, ejemplos resueltos y código en Python.";
+
+	// Bot de Telegram para practicar (obra registrada ante el INDAUTOR)
+	const botUrl = "https://t.me/PreguntasAnalisisNumericoBot";
 </script>
 
 <svelte:head>
@@ -78,6 +81,55 @@
 					</a>
 				</article>
 			{/each}
+		</section>
+
+		<section class="bot" aria-labelledby="bot-titulo">
+			<div class="bot-texto">
+				<p class="etiqueta">
+					<span class="punto" aria-hidden="true"></span>
+					Bot de Telegram · Análisis Numérico
+				</p>
+
+				<h2 id="bot-titulo">Pon en práctica lo que aprendiste</h2>
+
+				<p class="bot-desc">
+					Resuelve preguntas de Análisis Numérico con nuestro chatbot de evaluación formativa
+					en Telegram. Escanea el código QR o abre el enlace para comenzar.
+				</p>
+
+				<ul class="rasgos">
+					<li>Preguntas tipo examen</li>
+					<li>Soluciones paso a paso</li>
+					<li>Evaluación formativa</li>
+				</ul>
+
+				<div class="acciones">
+					<a class="bot-cta" href={botUrl} target="_blank" rel="noopener noreferrer">
+						Abrir en Telegram <span aria-hidden="true">→</span>
+					</a>
+					<span class="usuario">@PreguntasAnalisisNumericoBot</span>
+				</div>
+			</div>
+
+			<figure class="qr">
+				<a href={botUrl} target="_blank" rel="noopener noreferrer" aria-label="Abrir el bot de Análisis Numérico en Telegram">
+					<img
+						src="/bot/qr-telegram.png"
+						alt="Código QR para abrir @PreguntasAnalisisNumericoBot en Telegram"
+						width="580"
+						height="580"
+						loading="lazy"
+					>
+				</a>
+				<figcaption>Escanéalo con la cámara de tu celular</figcaption>
+			</figure>
+
+			<p class="registro">
+				Obra registrada en el Registro Público del Derecho de Autor (INDAUTOR),
+				núm. <strong>03-2026-043011561200-01</strong>.
+				Autores: Anahí Flores Pérez, Ulises Ramírez Carmona y Oswaldo Ramírez Lara.
+				Titular: Universidad Nacional Autónoma de México.
+			</p>
 		</section>
 	</main>
 
@@ -286,6 +338,237 @@
 		&:hover
 		{
 			filter: brightness(1.12);
+		}
+	}
+
+	// Recuadro del bot de Telegram
+	.bot
+	{
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.8em;
+		align-items: center;
+
+		padding: 1.8em 1.4em 1.3em;
+		border-radius: 18px;
+
+		color: white;
+		background:
+			radial-gradient(circle at 95% 0%, rgba(254, 0, 255, .32), transparent 45%),
+			radial-gradient(circle at 0% 100%, rgba(0, 177, 246, .35), transparent 50%),
+			radial-gradient(rgba(255, 255, 255, .12) 1px, transparent 1.4px) 0 0 / 18px 18px,
+			linear-gradient(135deg, #06324A 0%, #006B9A 55%, #0089C2 100%);
+		box-shadow: 0 18px 40px -18px rgba(0, 50, 80, .6);
+
+		.desktop({
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: 2.2em 3.5em;
+			padding: 2.6em 3em 1.5em;
+		});
+
+		h2
+		{
+			margin: 0;
+			font-size: clamp(1.8em, 4.5vw, 2.6em);
+			line-height: 1.1;
+			letter-spacing: -.01em;
+		}
+	}
+
+	.etiqueta
+	{
+		display: inline-flex;
+		align-items: center;
+		gap: .55em;
+
+		margin: 0 0 1em;
+		padding: .38em .85em;
+		border: 1px solid rgba(255, 255, 255, .25);
+		border-radius: 999px;
+		background-color: rgba(255, 255, 255, .12);
+
+		font-family: "Inter", sans-serif;
+		font-size: .8em;
+		font-weight: 600;
+		letter-spacing: .02em;
+
+		.punto
+		{
+			width: .55em;
+			height: .55em;
+			border-radius: 50%;
+			background-color: #00B1F6;
+			box-shadow: 0 0 0 3px rgba(0, 177, 246, .3);
+		}
+	}
+
+	.bot-desc
+	{
+		max-width: 34em;
+		margin: .7em 0 0;
+		font-size: 1.25em;
+		line-height: 1.45;
+		color: rgba(255, 255, 255, .9);
+	}
+
+	.rasgos
+	{
+		display: flex;
+		flex-wrap: wrap;
+		gap: .5em;
+
+		margin: 1.2em 0 0;
+		padding: 0;
+		list-style: none;
+
+		li
+		{
+			padding: .32em .8em;
+			border: 1px solid rgba(255, 255, 255, .2);
+			border-radius: 999px;
+			background-color: rgba(255, 255, 255, .08);
+
+			font-family: "Inter", sans-serif;
+			font-size: .85em;
+			font-weight: 500;
+
+			&::before
+			{
+				content: "✓";
+				margin-right: .45em;
+				color: #7FD9FF;
+				font-weight: 700;
+			}
+		}
+	}
+
+	.acciones
+	{
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: .8em 1.2em;
+		margin-top: 1.6em;
+	}
+
+	.bot-cta
+	{
+		display: inline-flex;
+		align-items: center;
+		gap: .5em;
+
+		padding: .75em 1.4em;
+		border-radius: 999px;
+		background-color: white;
+		color: #005A82;
+		box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .35);
+
+		font-family: "Inter", sans-serif;
+		font-weight: 700;
+
+		opacity: 1;
+		cursor: pointer;
+		text-decoration: none;
+		transition: transform .15s, box-shadow .15s;
+
+		span
+		{
+			transition: transform .15s;
+		}
+
+		&:hover
+		{
+			transform: translateY(-1px);
+			box-shadow: 0 12px 24px -8px rgba(0, 0, 0, .45);
+
+			span
+			{
+				transform: translateX(3px);
+			}
+		}
+	}
+
+	.usuario
+	{
+		font-family: "Inter", sans-serif;
+		font-size: .9em;
+		color: rgba(255, 255, 255, .8);
+		overflow-wrap: anywhere;
+	}
+
+	.qr
+	{
+		justify-self: center;
+
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: .75em;
+
+		margin: 0;
+
+		a
+		{
+			display: block;
+			padding: 14px;
+			border-radius: 18px;
+			background-color: white;
+			box-shadow: 0 14px 32px -10px rgba(0, 0, 0, .45);
+
+			// Fondo blanco pleno para que el código se lea bien
+			opacity: 1;
+			cursor: pointer;
+			text-decoration: none;
+			transition: transform .15s;
+
+			&:hover
+			{
+				transform: scale(1.02);
+			}
+		}
+
+		img
+		{
+			display: block;
+			width: 170px;
+			height: auto;
+
+			.desktop({
+				width: 200px;
+			});
+		}
+
+		figcaption
+		{
+			font-family: "Inter", sans-serif;
+			font-size: .82em;
+			color: rgba(255, 255, 255, .85);
+		}
+	}
+
+	.registro
+	{
+		grid-column: 1 / -1;
+
+		margin: 0;
+		padding-top: 1.1em;
+		border-top: 1px solid rgba(255, 255, 255, .18);
+
+		font-family: "Inter", sans-serif;
+		font-size: .78em;
+		line-height: 1.55;
+		color: rgba(255, 255, 255, .72);
+
+		strong
+		{
+			color: white;
+			font-weight: 600;
+			letter-spacing: .02em;
+			white-space: nowrap;
 		}
 	}
 </style>
