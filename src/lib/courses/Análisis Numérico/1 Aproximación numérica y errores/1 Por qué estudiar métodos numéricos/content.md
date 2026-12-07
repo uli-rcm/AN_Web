@@ -2,6 +2,8 @@
 number: 1
 title: "¿Por qué estudiar métodos numéricos?"
 description: "Motivación del curso: problemas sin solución analítica y el papel de los métodos numéricos en la ingeniería."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/HxdY3GV7K0U?si=lQSUBBZnguS6YDXi"
 ---
 ## Motivación del curso
 

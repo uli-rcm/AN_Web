@@ -66,6 +66,8 @@ export type SubtopicPageData =
 	title: string
 	number: number
 	description: string
+	hasVideo?: boolean
+	videoLink?: string
 }
 
 export type TopicPageData =
@@ -81,7 +83,16 @@ export type Subtopic =
 	description: string
 	content: string
 	tableOfContents: TableOfContents
-}
+} & (
+	{
+		hasVideo?: false
+	}
+	|
+	{
+		hasVideo: true
+		videoLink: string
+	}
+)
 
 export type Topic =
 {

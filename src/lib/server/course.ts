@@ -280,7 +280,9 @@ export class Courses
 						const {
 							title,
 							number,
-							description
+							description,
+							hasVideo,
+							videoLink
 						} = meta;
 
 						this.tree[courseID]
@@ -294,6 +296,8 @@ export class Courses
 								? `<style>${mathCss}</style>` + compiled
 								: compiled,
 							tableOfContents,
+							hasVideo,
+							videoLink: videoLink as string
 						};
 					}
 				}

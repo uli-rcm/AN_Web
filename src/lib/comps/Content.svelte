@@ -69,12 +69,30 @@
 
 		<h1>{subtopic.title}</h1>
 
+		{#if subtopic.hasVideo}
+			<iframe
+				src="{subtopic.videoLink}"
+				title="YouTube video player" 
+				frameborder="0" 
+				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+				referrerpolicy="strict-origin-when-cross-origin" 
+				allowfullscreen
+			>		
+			</iframe>
+		{/if}
+
 		{@html subtopic.content}
 	</div>
 </main>
 
 <style lang="less">
 	@import (reference) "../styles/vars.less";
+
+	iframe
+	{
+		width: 100%;
+		height: 400px;
+	}
 
 	.content-wrapper
 	{
