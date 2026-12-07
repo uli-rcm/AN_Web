@@ -2,6 +2,8 @@
 number: 2
 title: "Clasificación de EDP de segundo orden"
 description: "Clasificación de las ecuaciones en derivadas parciales de segundo orden, con ejemplos."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/XajMs38rGOo"
 ---
 ## EDP de segundo orden
 

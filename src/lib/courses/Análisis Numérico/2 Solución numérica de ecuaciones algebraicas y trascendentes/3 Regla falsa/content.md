@@ -2,6 +2,8 @@
 number: 3
 title: "Interpolación lineal (regla falsa)"
 description: "Método de interpolación lineal (regla falsa) para aproximar raíces de ecuaciones."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/ixyJK-qZMik"
 ---
 ## Método de interpolación lineal
 

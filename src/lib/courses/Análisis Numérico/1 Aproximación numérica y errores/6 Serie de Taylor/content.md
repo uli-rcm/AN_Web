@@ -2,6 +2,8 @@
 number: 6
 title: "Polinomios de Taylor"
 description: "Aproximación de funciones mediante polinomios de Taylor, con un ejemplo resuelto."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/7cqVVWmHvbY"
 ---
 ## Polinomios de Taylor
 

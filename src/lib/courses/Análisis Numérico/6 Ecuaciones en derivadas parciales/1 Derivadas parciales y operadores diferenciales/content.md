@@ -2,6 +2,8 @@
 number: 1
 title: "Derivadas parciales y operadores diferenciales"
 description: "Derivadas parciales de primer y segundo orden, y los operadores nabla y laplaciano."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/y1n1pF0F2-U"
 ---
 ## Derivadas parciales
 

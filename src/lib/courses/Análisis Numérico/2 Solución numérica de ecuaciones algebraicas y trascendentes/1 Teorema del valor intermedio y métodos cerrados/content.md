@@ -2,6 +2,8 @@
 number: 1
 title: "Teorema del valor intermedio y su relación con los métodos cerrados de solución de ecuaciones"
 description: "Teorema del valor intermedio, raíces de ecuaciones y su relación con los métodos cerrados."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/EOapGxgj2VQ"
 ---
 ## Teorema del valor intermedio
 

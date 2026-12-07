@@ -2,6 +2,8 @@
 number: 6
 title: "Cuadratura gaussiana"
 description: "Cuadratura gaussiana para la integración numérica."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/2D5-R__3YtU"
 ---
 ## Motivación
 

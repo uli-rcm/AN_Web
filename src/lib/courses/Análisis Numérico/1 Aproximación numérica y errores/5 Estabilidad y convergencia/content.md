@@ -2,6 +2,8 @@
 number: 5
 title: "Métodos numéricos, estabilidad y convergencia"
 description: "Exactitud y precisión, estabilidad y convergencia de los métodos numéricos."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/9A1wxiamOyM"
 ---
 ## Métodos numéricos
 

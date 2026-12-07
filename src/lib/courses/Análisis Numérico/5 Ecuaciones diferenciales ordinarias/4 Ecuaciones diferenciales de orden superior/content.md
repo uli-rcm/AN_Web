@@ -2,6 +2,8 @@
 number: 4
 title: "Ecuaciones diferenciales de orden n"
 description: "Ecuaciones diferenciales de orden n, existencia y unicidad de soluciones."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/MpdrW5P1XDU"
 ---
 ## Introducción
 

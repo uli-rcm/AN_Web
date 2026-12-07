@@ -2,6 +2,8 @@
 number: 3
 title: "Representación numérica, precisión y errores"
 description: "Tipos de números, representación en punto flotante (IEEE 754), cifras significativas y redondeo."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/_a-s4vccC0w"
 ---
 ## Tipos de números y su naturaleza
 

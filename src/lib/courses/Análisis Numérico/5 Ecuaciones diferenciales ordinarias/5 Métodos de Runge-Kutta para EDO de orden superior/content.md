@@ -2,6 +2,8 @@
 number: 5
 title: "Métodos de Runge-Kutta para EDO de orden superior"
 description: "Métodos de Runge-Kutta aplicados a ecuaciones diferenciales de orden superior."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/6D5UEqnLUzg"
 ---
 ## Introducción
 

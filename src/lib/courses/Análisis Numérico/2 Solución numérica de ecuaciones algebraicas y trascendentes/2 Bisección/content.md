@@ -2,6 +2,8 @@
 number: 2
 title: "Método de bisección"
 description: "Método de bisección para aproximar raíces y condiciones para detener el algoritmo."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/Mu93ecU6-PA"
 ---
 ## Método de bisección
 

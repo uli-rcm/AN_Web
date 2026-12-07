@@ -2,6 +2,8 @@
 number: 8
 title: "Método de las potencias: mayor y menor valor característico"
 description: "Método de las potencias para obtener el mayor y el menor valor característico de una matriz."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/UHCbIk66Se0"
 ---
 ## Cálculo de valores y vectores característicos
 

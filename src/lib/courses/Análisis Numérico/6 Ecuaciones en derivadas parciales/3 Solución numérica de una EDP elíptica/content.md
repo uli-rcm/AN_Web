@@ -2,6 +2,8 @@
 number: 3
 title: "Solución numérica de una EDP elíptica (teoría)"
 description: "Ecuaciones elípticas y su solución numérica con diferencias finitas."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/usoyWn9TN6w"
 ---
 ## EDP elípticas
 

@@ -2,6 +2,8 @@
 number: 4
 title: "Solución numérica de una EDP parabólica (teoría)"
 description: "Ecuaciones parabólicas y su solución numérica con diferencias progresivas y regresivas."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/0BayMwT0aEk"
 ---
 ## EDP parabólicas
 

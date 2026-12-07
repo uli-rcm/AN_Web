@@ -2,6 +2,8 @@
 number: 6
 title: "Problema de valores en la frontera con diferencias finitas"
 description: "Problemas de valores en la frontera para EDO de segundo orden con diferencias finitas."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/fvjLp60wRfE"
 ---
 ## Introducción
 

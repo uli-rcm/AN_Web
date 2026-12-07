@@ -2,6 +2,8 @@
 number: 2
 title: "Matrices y sistemas de ecuaciones lineales"
 description: "Representación matricial de sistemas de ecuaciones lineales."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/TcmFZdagV08"
 ---
 ## Motivación
 

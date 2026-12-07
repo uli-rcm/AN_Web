@@ -2,6 +2,8 @@
 number: 3
 title: "Técnicas de pivoteo (Gauss-Jordan)"
 description: "Eliminación de Gauss-Jordan y técnicas de pivoteo."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/YJnoXF_NRKg"
 ---
 ## Introducción
 

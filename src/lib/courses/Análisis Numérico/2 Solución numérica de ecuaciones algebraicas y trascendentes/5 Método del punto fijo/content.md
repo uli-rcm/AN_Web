@@ -2,6 +2,8 @@
 number: 5
 title: "Método del punto fijo (aproximaciones sucesivas)"
 description: "Método del punto fijo (aproximaciones sucesivas) y condiciones para detener el algoritmo."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/ukuO4IkSa1g"
 ---
 ## Método del punto fijo
 

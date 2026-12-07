@@ -2,6 +2,8 @@
 number: 9
 title: "Método de Krylov"
 description: "Teorema de Cayley-Hamilton y método de Krylov."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/1uJEw2hDxBU"
 ---
 ## Teorema de Cayley-Hamilton
 

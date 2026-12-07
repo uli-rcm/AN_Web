@@ -2,6 +2,8 @@
 number: 4
 title: "Descomposición LU y sistemas de ecuaciones lineales"
 description: "Descomposición LU y su uso para resolver sistemas de ecuaciones lineales."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/u18OCg0Ms0M"
 ---
 ## Motivación
 

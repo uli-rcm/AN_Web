@@ -2,6 +2,8 @@
 number: 5
 title: "Descomposición LU de Doolittle"
 description: "Descomposición LU en la forma de Doolittle: deducción y solución de sistemas de ecuaciones."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/NCyEpA8bfnY"
 ---
 ## Descomposición LU - forma de Doolittle
 

@@ -2,6 +2,8 @@
 number: 5
 title: "Solución numérica de una EDP hiperbólica (teoría)"
 description: "Ecuaciones hiperbólicas y su solución numérica con diferencias finitas."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/TqQQCCUTQ9s"
 ---
 ## EDP hiperbólicas
 

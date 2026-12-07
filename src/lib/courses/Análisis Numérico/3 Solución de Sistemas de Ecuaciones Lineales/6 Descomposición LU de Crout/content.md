@@ -2,6 +2,8 @@
 number: 6
 title: "Descomposición LU de Crout"
 description: "Descomposición LU en la forma de Crout: deducción y solución de sistemas de ecuaciones."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/ePaHHoizw-8"
 ---
 ## Descomposición LU - forma de Crout
 

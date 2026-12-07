@@ -2,6 +2,8 @@
 number: 4
 title: "Teorema del punto fijo y métodos abiertos"
 description: "Punto fijo de una función, teorema del punto fijo y fundamentos de los métodos abiertos."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/1nrSnwg-jec"
 ---
 ## Punto fijo
 

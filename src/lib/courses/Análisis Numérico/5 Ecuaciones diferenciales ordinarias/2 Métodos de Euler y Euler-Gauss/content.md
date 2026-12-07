@@ -2,6 +2,8 @@
 number: 2
 title: "Método de Euler y Euler-Gauss"
 description: "Métodos de Euler y Euler-Gauss para ecuaciones diferenciales ordinarias."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/WkRyrWijF1Y"
 ---
 ## Introducción
 

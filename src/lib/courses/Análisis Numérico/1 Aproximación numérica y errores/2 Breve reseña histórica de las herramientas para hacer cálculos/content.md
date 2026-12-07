@@ -2,6 +2,8 @@
 number: 2
 title: "Breve reseña histórica de las herramientas para realizar operaciones"
 description: "Recorrido histórico por las herramientas de cálculo, del ábaco a los procesadores cuánticos."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/I0596ukxI4A"
 ---
 ## Introducción
 

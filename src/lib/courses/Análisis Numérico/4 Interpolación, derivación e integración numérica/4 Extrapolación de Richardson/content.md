@@ -2,6 +2,8 @@
 number: 4
 title: "Derivación numérica con extrapolación de Richardson"
 description: "Derivación numérica con extrapolación de Richardson, incluido el método recursivo."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/nbv2fJqNUeE"
 ---
 ## Método para un polinomio de grado $n$ ($h_2<h_1$)
 

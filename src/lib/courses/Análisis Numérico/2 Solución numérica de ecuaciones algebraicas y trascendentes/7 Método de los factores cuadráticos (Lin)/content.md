@@ -2,6 +2,8 @@
 number: 7
 title: "Método de Lin (factores cuadráticos)"
 description: "Método de Lin (factores cuadráticos) para obtener las raíces de un polinomio."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/pWi7zQJDEFI"
 ---
 ## Introducción
 

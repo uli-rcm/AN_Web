@@ -2,6 +2,8 @@
 number: 1
 title: "Solución numérica de ecuaciones diferenciales ordinarias (conceptos básicos)"
 description: "Conceptos básicos de ecuaciones diferenciales ordinarias y método de la serie de Taylor."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/9WDqr69mMLY"
 ---
 ## Motivación
 

@@ -2,6 +2,8 @@
 number: 1
 title: "Matrices y operaciones matriciales"
 description: "Definición de matriz, operaciones matriciales y tipos de matrices."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/c-x2cFKnbhQ"
 ---
 ## Definición de matriz
 

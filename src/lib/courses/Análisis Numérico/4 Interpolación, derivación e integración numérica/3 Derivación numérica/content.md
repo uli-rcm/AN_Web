@@ -2,6 +2,8 @@
 number: 3
 title: "Derivación numérica"
 description: "Deducción de fórmulas de derivación numérica a partir de diferencias finitas."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/Muqzem555Mw"
 ---
 ## Introducción
 

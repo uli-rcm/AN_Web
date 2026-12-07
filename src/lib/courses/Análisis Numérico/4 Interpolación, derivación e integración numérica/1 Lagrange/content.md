@@ -2,6 +2,8 @@
 number: 1
 title: "Interpolación polinomial de Lagrange y regresión"
 description: "Interpolación polinomial de Lagrange y su diferencia con la regresión."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/n6ITHW6KHpg"
 ---
 ## Introducción: el problema de los datos discretos
 

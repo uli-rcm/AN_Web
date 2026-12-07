@@ -2,6 +2,8 @@
 number: 6
 title: "Método de Newton-Raphson"
 description: "Deducción del método de Newton-Raphson y condiciones para detener el algoritmo."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/yrea_Zb89LY"
 ---
 ## Método de Newton-Raphson
 

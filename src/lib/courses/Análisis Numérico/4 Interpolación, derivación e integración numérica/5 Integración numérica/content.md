@@ -2,6 +2,8 @@
 number: 5
 title: "Integración numérica"
 description: "Integración numérica: regla trapecial y fórmulas de Simpson 1/3 y 3/8."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/8zgDbRlBFV4"
 ---
 ## Motivación
 

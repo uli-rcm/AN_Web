@@ -2,6 +2,8 @@
 number: 4
 title: "Tipos de errores y cálculo del error"
 description: "Errores inherente, de truncamiento y de redondeo; cálculo del error absoluto, relativo y porcentual."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/u4fm04RkieE"
 ---
 ## Tipos de errores numéricos
 

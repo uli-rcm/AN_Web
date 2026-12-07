@@ -2,6 +2,8 @@
 number: 7
 title: "Métodos de Jacobi y Gauss-Seidel"
 description: "Normas de vectores y métodos iterativos de Jacobi y Gauss-Seidel."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/bponwBFIAEw"
 ---
 ## Normas de vectores
 

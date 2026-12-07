@@ -2,6 +2,8 @@
 number: 2
 title: "Interpolación de Newton"
 description: "Diferencias finitas hacia adelante e interpolación de Newton."
+hasVideo: true
+videoLink: "https://www.youtube.com/embed/YBhijrFcigc"
 ---
 ## Introducción
 
