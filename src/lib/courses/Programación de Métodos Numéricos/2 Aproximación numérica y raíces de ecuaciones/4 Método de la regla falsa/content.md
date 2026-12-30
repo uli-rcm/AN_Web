@@ -3,7 +3,7 @@ number: 4
 title: "Método de la regla falsa (interpolación lineal)"
 description: "Programación del método de la regla falsa con los mismos ejemplos que la bisección."
 ---
-Es similar a la bisección, pero en lugar de dividir el intervalo ciegamente a la mitad, traza una línea recta (secante) entre los puntos $(a, f(a))$ y $(b, f(b))$ para estimar dónde cruza el eje $x$. Esto suele acelerar la convergencia.
+Es similar a la bisección, pero en lugar de dividir el intervalo ciegamente a la mitad, traza una línea recta (secante) entre los puntos $(a, f(a))$ y $(b, f(b))$ para estimar dónde cruza el eje $x$. Con frecuencia esto acelera la convergencia, como en el primer ejemplo (4 iteraciones contra 15 de la bisección), pero no siempre: en el segundo, un extremo del intervalo queda fijo y se necesitan 58 iteraciones, contra 36 de la bisección.
 
 **Ecuación:**
 $$ x_r = b - \frac{f(b)(a - b)}{f(a) - f(b)} $$

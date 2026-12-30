@@ -116,7 +116,7 @@ Sin la condición local de Lipschitz no se puede asegurar la unicidad de la solu
 > \dot{x} = x^{1/3}
 > $$
 >
-> con la condición inicial $x(0)=0$, tiene dos soluciones diferentes
+> con la condición inicial $x(0)=0$, tiene más de una solución; por ejemplo,
 >
 > $$
 > x_1(t) = \left(\frac{2t}{3}\right)^{3/2} \qquad \text{y} \qquad x_2(t) = 0

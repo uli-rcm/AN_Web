@@ -4,7 +4,7 @@ title: "Búsqueda de raíces: definición del problema"
 description: "Función de prueba f(x) = e^(−x) − x y su gráfica para ubicar la raíz."
 ---
 Para los siguientes métodos, buscaremos la raíz de la ecuación $f(x) = 0$. 
-Definiremos una función genérica muy común, pero sin solución analítica: $f(x) = e^{-x} - x$.
+Definiremos una función genérica muy común, cuya raíz no puede expresarse con funciones elementales: $f(x) = e^{-x} - x$.
 
 ```python
 import numpy as np

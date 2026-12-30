@@ -17,7 +17,7 @@ $$
 
 Además, considere las siguientes afirmaciones:
 
-> **Teorema (Fundamental del álgebra).** Todo polinomio de grado $n$ no nulo, de una sola variable con coeficientes complejos tiene, contadas con multiplicidad, exactamente $n$ raíces complejas. [6, cap. 2]
+> **Teorema (Fundamental del álgebra).** Todo polinomio de grado $n \geq 1$, de una sola variable y con coeficientes complejos, tiene exactamente $n$ raíces complejas, contadas con su multiplicidad. [6, cap. 2]
 
 > **Teorema (Abel-Ruffini).** No es posible encontrar las soluciones de la ecuación general $a_nx^n + a_{n-1}x^{n-1} + a_{n-2}x^{n-2} + a_{n-3}x^{n-3} + \dots + a_{1}x + a_0=0$ de grado superior o igual a cinco, aplicando únicamente un número finito de sumas, restas, multiplicaciones, divisiones y extracción de raíces a los coeficientes $a_i$ de la ecuación. [7]
 
@@ -66,7 +66,7 @@ El método consiste en extraer pares de raíces de polinomios de grado mayor o i
 Si el polinomio es de grado $n$, deberán extraerse raíces de dos en dos hasta que se agote el procedimiento. Como se percibe, este método se aplica solo a polinomios y proporciona raíces reales o complejas.  
 Sin embargo, no tiene un criterio de convergencia, lo cual impide conocer en qué polinomios puede aplicarse.
 
-Sea el polinomio (En el método de Lin los coeficientes se numeran a partir del término de mayor grado: $a_0$ es el coeficiente principal, al contrario de las láminas anteriores.):
+Sea el polinomio (En el método de Lin los coeficientes se numeran a partir del término de mayor grado: $a_0$ es el coeficiente principal, al contrario de las secciones anteriores.):
 
 $$
 p(x) = a_0x^n + a_1x^{n-1} + a_2x^{n-2} + a_3x^{n-3} + \dots + a_{n-1}x + a_n.

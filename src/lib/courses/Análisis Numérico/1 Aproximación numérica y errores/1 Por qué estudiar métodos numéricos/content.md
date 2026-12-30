@@ -23,7 +23,7 @@ Algunos de los problemas que pueden resolverse analíticamente son:
 
 - Movimiento de traslación de la Tierra, considerando el sistema de dos cuerpos Sol-Tierra.
 
-Por lo anterior, sería deseable que todos los problemas tuvieran solución analítica; sin embargo, la realidad es que en la práctica cotidiana de la ingeniería se presentan problemas que no poseen solución analítica, ya sea porque aún no se han generado métodos analíticos (se desconoce la solución analítica), porque la gran cantidad de operaciones las vuelve imprácticas, o debido a la naturaleza no lineal de los problemas. Cabe mencionar que esto no implica que no tengan solución. Por ejemplo:
+Por lo anterior, sería deseable que todos los problemas tuvieran solución analítica; sin embargo, la realidad es que en la práctica cotidiana de la ingeniería se presentan problemas que no poseen solución analítica, o no la tienen en términos de funciones elementales, ya sea porque aún no se han generado métodos analíticos (se desconoce la solución analítica), porque la gran cantidad de operaciones las vuelve imprácticas, o debido a la naturaleza no lineal de los problemas. Cabe mencionar que esto no implica que no tengan solución. Por ejemplo:
 
 - Obtención de las raíces de un polinomio de grado $n \geq 5$.
 

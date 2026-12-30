@@ -27,7 +27,7 @@ n = 10
 x = np.linspace(a,b,n+1)
 f1 = x**2
 f2 = 2*x
-f3 = np.exp(x) + np.atan(x)
+f3 = np.exp(x) + np.arctan(x)
 f4 = np.sin(x)
 
 #Agregar nombres a las series y color

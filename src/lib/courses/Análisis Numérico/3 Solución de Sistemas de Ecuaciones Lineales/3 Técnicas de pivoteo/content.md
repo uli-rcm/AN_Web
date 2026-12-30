@@ -19,7 +19,7 @@ Es por esto que es conveniente aplicar algunas técnicas que permitan disminuir 
 Considere el siguiente sistema de ecuaciones lineales:
 
 $$
-=
+[A\,|\,\vec{b}\,] =
     \left[\begin{array}{cccc|c}
     1 & -6 & 7 & 9 & 4 \\
     0 & 2 & -5 & 3 & 19 \\
@@ -33,7 +33,7 @@ $$
 En cada paso $p$ se utiliza como pivote la entrada diagonal $a_{pp}$ y se anulan los demás valores de la columna.
 
 $$
-=
+[A\,|\,\vec{b}\,] =
     \left[\begin{array}{cccc|c}
     1 & -6 & 7 & 9 & 4 \\
     0 & \text{(2)} & -5 & 3 & 19 \\
@@ -49,7 +49,7 @@ En este ejemplo (paso $p=2$) se elige el 2.
 En cada paso $p$ se utiliza como pivote el elemento de mayor valor absoluto de la columna $p$, entre $a_{pp}$ y los elementos debajo de él ($a_{ip}$, $i \geq p$); se intercambian los renglones $i$ y $p$, y se anulan los demás valores de la columna.
 
 $$
-=
+[A\,|\,\vec{b}\,] =
     \left[\begin{array}{cccc|c}
     1 & -6 & 7 & 9 & 4 \\
     0 & 2 & -5 & 3 & 19 \\
@@ -65,7 +65,7 @@ En este ejemplo (paso $p=2$) se elige el 6.
 En cada paso se utiliza como pivote el elemento de mayor valor absoluto de la submatriz $a_{ij}$ con $p \leq i \leq n$, $p \leq j \leq n$, se realizan los cambios de renglón y columna para llevar dicho valor al elemento $a_{pp}$.
 
 $$
-=
+[A\,|\,\vec{b}\,] =
     \left[\begin{array}{cccc|c}
     1 & -6 & 7 & 9 & 4 \\
     0 & 2 & -5 & 3 & 19 \\

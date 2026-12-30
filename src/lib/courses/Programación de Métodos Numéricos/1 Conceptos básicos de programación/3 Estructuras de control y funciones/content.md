@@ -5,16 +5,22 @@ description: "Condicionales if-elif-else, ciclos for con range y break, y defini
 ---
 ## Condicional If-Else
 
+Con `if` se ejecuta un bloque de instrucciones solo si se cumple una condición; el bloque de `else` se ejecuta en caso contrario. El siguiente programa usa el discriminante de $ax^2+bx+c=0$ para saber si sus raíces son reales:
+
 ```python
-if 5>1:
-    print("EPN sabe contar")
+a, b, c = 1, -2, -3
+d = b**2 - 4*a*c        #Discriminante
+if d >= 0:
+    print("Las raíces son reales")
 else:
-    print("EPN no sabe contar")
+    print("Las raíces son complejas")
 ```
 
 ```output
-EPN sabe contar
+Las raíces son reales
 ```
+
+Con `elif` se agregan más condiciones, que se revisan en orden; en cuanto una se cumple, las demás ya no se evalúan:
 
 ```python
 animal = "perro"

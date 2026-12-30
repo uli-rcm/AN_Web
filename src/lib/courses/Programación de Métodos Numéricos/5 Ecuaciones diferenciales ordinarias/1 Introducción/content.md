@@ -26,7 +26,7 @@ k_n &= h\,f(x_i + \alpha_n h,\, y_i + \beta_{n,1} k_1 + \dots + \beta_{n,n-1} k_
 \end{aligned}
 $$
 
-El número de constantes $k$ determina el orden del método. A diferencia de la aproximación con polinomios de Taylor, **no requieren valuar ninguna derivada**, únicamente la función $f(x, y)$. La aproximación genera una función definida de forma tabular con espaciamiento constante $h$.
+El número de constantes $k$ coincide con el orden del método solo hasta orden 4; para órdenes mayores se necesitan más (al menos seis para orden 5). A diferencia de la aproximación con polinomios de Taylor, **no requieren valuar ninguna derivada**, únicamente la función $f(x, y)$. La aproximación genera una función definida de forma tabular con espaciamiento constante $h$.
 
 Más información: [Método de Runge-Kutta (Wikipedia)](https://es.wikipedia.org/wiki/M%C3%A9todo_de_Runge-Kutta).
 

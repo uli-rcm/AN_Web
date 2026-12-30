@@ -270,7 +270,7 @@ La expresión anterior se conoce como **fórmula de integración trapecial**.
 
 Gráficamente, la expresión anterior es equivalente a calcular el área de un trapecio:
 
-![Polinomios de grado 1, ,](/course-images/analisis-numerico/tema-4/5/Trapecio1.png)
+![Regla trapecial: área de un trapecio](/course-images/analisis-numerico/tema-4/5/Trapecio1.png)
 
 Si se tuvieran $n+1$ puntos, se podría utilizar la fórmula (1) entre cada dos puntos y sumar el resultado para obtener la integral en el intervalo $[x_0,x_n]$.
 
@@ -344,7 +344,7 @@ La expresión anterior se conoce como **fórmula de integración trapecial compu
 
 Gráficamente, la expresión anterior es equivalente a calcular la suma de las áreas de $n$ trapecios:
 
-![Polinomios de grado 1, ,](/course-images/analisis-numerico/tema-4/5/Trapecio2.png)
+![Regla trapecial compuesta: suma de las áreas de n trapecios](/course-images/analisis-numerico/tema-4/5/Trapecio2.png)
 
 ## Fórmula de Simpson 1/3 (polinomio de grado 2)
 
@@ -650,22 +650,24 @@ Este resultado es excepcional: para una integral definida de $e^{-x^2}$ en un in
 
 ### Ejercicio 2: distancia recorrida con la regla trapecial (opción múltiple)
 
-> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que frena al llegar a una estación. Estima la distancia que el tren recorre en el intervalo de tiempo $[0, 15]$ usando un esquema trapecial.
+> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que frena al llegar a una estación. Estime la distancia que el tren recorre en el intervalo de tiempo $[0, 15]$ usando un esquema trapecial.
 >
 > | Tiempo $[\mathrm{s}]$ | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
 > | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-> | Velocidad $[\mathrm{m/s}]$ | 106.55 | 92.01 | 75.05 | 61.22 | 20.85 | 6.12 | 0 |
+> | Velocidad $[\mathrm{m/s}]$ | 27.50 | 24.20 | 20.45 | 16.30 | 11.60 | 6.15 | 0 |
 >
-> ¿Cuál es el valor de la distancia recorrida por el tren? (a) 1254.614 &nbsp; (b) 1254.542 &nbsp; (c) 1254.635 &nbsp; (d) 1254.725
+> ¿Cuál es el valor de la distancia recorrida por el tren? (a) 333.281 &nbsp; (b) 360.750 &nbsp; (c) 221.125 &nbsp; (d) 332.750
 
-**Solución.** La distancia es la integral de la velocidad, $d = \int_{t_0}^{t_f} v(t)\,\mathrm{d}t$. En $[0, 15]$ hay $n = 3$ subintervalos con $h = 5$ ($y_0 = 106.55$, $y_1 = 92.01$, $y_2 = 75.05$, $y_3 = 61.22$). Con la regla trapecial compuesta:
+**Solución.** La distancia es la integral de la velocidad, $d = \int_{t_0}^{t_f} v(t)\,\mathrm{d}t$. En $[0, 15]$ hay $n = 3$ subintervalos con $h = 5$ ($y_0 = 27.50$, $y_1 = 24.20$, $y_2 = 20.45$, $y_3 = 16.30$). Con la regla trapecial compuesta:
 
 $$
 \int_{x_0}^{x_n} f(x)\,\mathrm{d}x \approx \frac{h}{2}\left[y_0 + y_n + 2\sum_{i=1}^{n-1} y_i\right]
-= \frac{5}{2}\left[106.55 + 61.22 + 2(92.01 + 75.05)\right] = 1254.725.
+= \frac{5}{2}\left[27.50 + 16.30 + 2(24.20 + 20.45)\right] = 332.750.
 $$
 
-**Resultado.** $d \approx 1254.725\ \mathrm{m}$: **respuesta (d)**.
+**Resultado.** $d \approx 332.750\ \mathrm{m}$: **respuesta (d)**.
+
+> **Las otras opciones** corresponden a errores frecuentes: (a) es Simpson 3/8 con los mismos datos; (b) supone que la velocidad es constante e igual a la inicial en cada subintervalo, y (c) olvida el factor 2 de los datos interiores.
 
 ### Ejercicio 3: Simpson 1/3 con $n = 6$ (opción múltiple)
 
@@ -705,41 +707,43 @@ $$
 
 ### Ejercicio 4: combinación de reglas (opción múltiple)
 
-> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que frena al llegar a una estación. Estima la distancia que el tren recorre en el intervalo de tiempo $[0, 30]$ combinando los esquemas Trapecial, Simpson 1/3 y Simpson 3/8, en ese orden.
+> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que frena al llegar a una estación. Estime la distancia que el tren recorre en el intervalo de tiempo $[0, 30]$ combinando los esquemas Trapecial, Simpson 1/3 y Simpson 3/8, en ese orden.
 >
 > | Tiempo $[\mathrm{s}]$ | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
 > | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-> | Velocidad $[\mathrm{m/s}]$ | 100.64 | 97.02 | 61.38 | 48.93 | 20.15 | 13.46 | 0 |
+> | Velocidad $[\mathrm{m/s}]$ | 26.40 | 23.15 | 19.30 | 15.05 | 10.35 | 5.30 | 0 |
 >
-> ¿Cuál es el valor de la distancia recorrida por el tren? (a) 1427.4 &nbsp; (b) 1427.26 &nbsp; (c) 1427.272 &nbsp; (d) 1427.221
+> ¿Cuál es el valor de la distancia recorrida por el tren? (a) 432.458 &nbsp; (b) 431.750 &nbsp; (c) 432.833 &nbsp; (d) 432.750
 
 **Solución.** Hay $n = 6$ subintervalos con $h = 5$. La regla trapecial usa un subintervalo, Simpson 1/3 dos y Simpson 3/8 tres, así que se reparten así: $[0, 5]$, $[5, 15]$ y $[15, 30]$.
 
 Trapecial en $[0, 5]$:
 
 $$
-\int_0^5 v\,\mathrm{d}t \approx \frac{h}{2}\left[y_0 + y_1\right] = \frac{5}{2}\left[100.64 + 97.02\right] = 494.15.
+\int_0^5 v\,\mathrm{d}t \approx \frac{h}{2}\left[y_0 + y_1\right] = \frac{5}{2}\left[26.40 + 23.15\right] = 123.875.
 $$
 
 Simpson 1/3 en $[5, 15]$:
 
 $$
-\int_5^{15} v\,\mathrm{d}t \approx \frac{h}{3}\left[y_0 + 4y_1 + y_2\right] = \frac{5}{3}\left[97.02 + 4(61.38) + 48.93\right] = 652.45.
+\int_5^{15} v\,\mathrm{d}t \approx \frac{h}{3}\left[y_0 + 4y_1 + y_2\right] = \frac{5}{3}\left[23.15 + 4(19.30) + 15.05\right] = 192.333.
 $$
 
 Simpson 3/8 en $[15, 30]$:
 
 $$
-\int_{15}^{30} v\,\mathrm{d}t \approx \frac{3h}{8}\left[y_0 + 3y_1 + 3y_2 + y_3\right] = \frac{3(5)}{8}\left[48.93 + 3(20.15) + 3(13.46) + 0\right] = 280.8.
+\int_{15}^{30} v\,\mathrm{d}t \approx \frac{3h}{8}\left[y_0 + 3y_1 + 3y_2 + y_3\right] = \frac{3(5)}{8}\left[15.05 + 3(10.35) + 3(5.30) + 0\right] = 116.250.
 $$
 
 **Resultado.**
 
 $$
-d \approx 494.15 + 652.45 + 280.8 = 1427.4\ \mathrm{m}
+d \approx 123.875 + 192.333 + 116.250 = 432.458\ \mathrm{m}
 $$
 
 **Respuesta (a).**
+
+> **Las otras opciones** corresponden a usar una sola regla en todo el intervalo: (b) la regla trapecial, (c) Simpson 1/3 y (d) Simpson 3/8.
 
 ## Referencias
 

@@ -28,9 +28,9 @@ Desde tiempos remotos, la humanidad ha buscado facilitar los procesos aritmétic
 
 ### Sumadora de Pascal (pascalina)
 
-El salto de las herramientas manuales a las mecánicas se consolidó en el siglo XVII con la invención de la primera calculadora mecánica del mundo.
+El salto de las herramientas manuales a las mecánicas se consolidó en el siglo XVII con la invención de las primeras calculadoras mecánicas.
 
-- Su creación se atribuye al brillante filósofo y matemático francés Blaise Pascal en 1642.
+- La pascalina fue creada por el filósofo y matemático francés Blaise Pascal en 1642.
 
 - La historia documenta que Pascal la construyó con el objetivo principal de ayudar a su padre, quien ejercía como recaudador de impuestos.
 

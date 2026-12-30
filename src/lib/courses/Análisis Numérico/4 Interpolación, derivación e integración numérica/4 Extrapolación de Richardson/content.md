@@ -198,21 +198,21 @@ $$
 \begin{aligned}
         N = p'_2(x_1) &= \frac{y_2 - y_0}{2h},
         \\
-        N_1(0.2) &= N(0.2) = \frac{1}{0.4}[f(2.2) - f(1.8)] = 22.414160, \\
-        N_1(0.1) &= N(0.1) = 22.228786, \\
-        N_1(0.05) &= N(0.05) = 22.182564.
+        N_1(0.2) &= N(0.2) = \frac{1}{0.4}[f(2.2) - f(1.8)] = 22.414161, \\
+        N_1(0.1) &= N(0.1) = 22.228787, \\
+        N_1(0.05) &= N(0.05) = 22.182565.
 \end{aligned}
 $$
 
-En la siguiente diapositiva se muestran todos los resultados de aplicar el método recursivo. El valor exacto de $f'(x) = xe^x + e^x$ en $x_1 = 2.0$ con seis decimales es 22.167168 de modo que todos los dígitos de $N_3(0.2)$ son exactos, aunque la mejor aproximación original, $N_1(0.05)$, solo tenía una cifra decimal de precisión.
+En la siguiente tabla se muestran todos los resultados de aplicar el método recursivo. El valor exacto de $f'(x) = xe^x + e^x$ en $x_1 = 2.0$ con seis decimales es 22.167168 de modo que todos los dígitos de $N_3(0.2)$ son exactos, aunque la mejor aproximación original, $N_1(0.05)$, solo tenía una cifra decimal de precisión.
 
 |                         |                                                                      |                                                                     |
 |:------------------------|:---------------------------------------------------------------------|:--------------------------------------------------------------------|
-| $N_1(0.2) = 22.414160$  |                                                                      |                                                                     |
-|                         | $N_2(0.2) = N_1(0.1) + \dfrac{N_1(0.1) - N_1(0.2)}{3} = 22.166995$   |                                                                     |
-| $N_1(0.1) = 22.228786$  |                                                                      | $N_3(0.2) = N_2(0.1) + \dfrac{N_2(0.1) - N_2(0.2)}{15} = 22.167168$ |
-|                         | $N_2(0.1) = N_1(0.05) + \dfrac{N_1(0.05) - N_1(0.1)}{3} = 22.167157$ |                                                                     |
-| $N_1(0.05) = 22.182564$ |                                                                      |                                                                     |
+| $N_1(0.2) = 22.414161$  |                                                                      |                                                                     |
+|                         | $N_2(0.2) = N_1(0.1) + \dfrac{N_1(0.1) - N_1(0.2)}{3} = 22.166996$   |                                                                     |
+| $N_1(0.1) = 22.228787$  |                                                                      | $N_3(0.2) = N_2(0.1) + \dfrac{N_2(0.1) - N_2(0.2)}{15} = 22.167168$ |
+|                         | $N_2(0.1) = N_1(0.05) + \dfrac{N_1(0.05) - N_1(0.1)}{3} = 22.167158$ |                                                                     |
+| $N_1(0.05) = 22.182565$ |                                                                      |                                                                     |
 
 ## Referencias
 

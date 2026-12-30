@@ -113,7 +113,7 @@ El mayor valor característico es: 14.07348 y se obtuvo con 54 iteraciones
 Vector característico asociado: [[-0.57846  1.      -0.67818  0.60561]]^T
 ```
 
-Observa que en alguna iteración la estimación cambia de signo: ocurre cuando el componente de mayor magnitud del vector cambia de posición y de signo. Después de ese salto, el método sigue convergiendo.
+Observe que en alguna iteración la estimación cambia de signo: ocurre cuando el componente de mayor magnitud del vector cambia de posición y de signo. Después de ese salto, el método sigue convergiendo.
 
 ## Menor valor característico
 

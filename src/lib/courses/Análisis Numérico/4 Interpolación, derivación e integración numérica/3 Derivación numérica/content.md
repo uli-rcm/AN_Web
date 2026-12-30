@@ -385,40 +385,42 @@ $$
 
 ### Ejercicio 1: aceleración con diferencias hacia adelante (opción múltiple)
 
-> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que frena al llegar a una estación. Estima la aceleración del tren en el instante $t = 15\,\mathrm{s}$ con la fórmula de diferencias hacia adelante (dos puntos).
+> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que circula a 90 km/h (25 m/s) y frena al llegar a una estación. Estime la aceleración del tren en el instante $t = 15\,\mathrm{s}$ con la fórmula de diferencias hacia adelante (dos puntos).
 >
 > | Tiempo $[\mathrm{s}]$ | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
 > | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-> | Velocidad $[\mathrm{m/s}]$ | 190.94 | 137.23 | 93.07 | 63.47 | 33.7 | 29.53 | 0 |
+> | Velocidad $[\mathrm{m/s}]$ | 25.00 | 21.35 | 17.40 | 13.10 | 8.75 | 4.20 | 0 |
 >
-> ¿Cuál es el valor de la aceleración? (a) $-5.877$ &nbsp; (b) $-5.902$ &nbsp; (c) $-6.11$ &nbsp; (d) $-5.954$
+> ¿Cuál es el valor de la aceleración? (a) $-0.860$ &nbsp; (b) $-0.865$ &nbsp; (c) $-0.850$ &nbsp; (d) $-0.870$
 
 **Solución.** La aceleración es la derivada de la velocidad. La fórmula de dos puntos (polinomio de grado 1) con $x_0 = 15$, $x_1 = 20$ y $h = 5$ es
 
 $$
 p_1'(x) = \frac{y_1 - y_0}{h}
 \quad\Longrightarrow\quad
-a(15) \approx \frac{33.7 - 63.47}{5} = -5.954\ \mathrm{m/s^2}.
+a(15) \approx \frac{8.75 - 13.10}{5} = -0.870\ \mathrm{m/s^2}.
 $$
 
-**Resultado.** $a(15) \approx -5.954\ \mathrm{m/s^2}$: **respuesta (d)**.
+**Resultado.** $a(15) \approx -0.870\ \mathrm{m/s^2}$: **respuesta (d)**.
+
+> **Las otras opciones** corresponden a errores frecuentes: (a) es la fórmula de diferencias hacia atrás, $(13.10 - 17.40)/5$; (b) es la de diferencias centrales, $(8.75 - 17.40)/10$, y (c) es la de tres puntos hacia adelante.
 
 ### Ejercicio 2: aceleración en el último instante (opción múltiple)
 
-> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que frena al llegar a una estación. Estima la aceleración del tren en el instante $t = 30\,\mathrm{s}$ con la única fórmula de tres puntos aplicable.
+> **Enunciado.** En la siguiente tabla se muestran mediciones de velocidad de un tren que frena al llegar a una estación. Estime la aceleración del tren en el instante $t = 30\,\mathrm{s}$ con la única fórmula de tres puntos aplicable.
 >
 > | Tiempo $[\mathrm{s}]$ | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
 > | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-> | Velocidad $[\mathrm{m/s}]$ | 193.35 | 130.53 | 114.05 | 61.38 | 53.02 | 17.62 | 0 |
+> | Velocidad $[\mathrm{m/s}]$ | 22.50 | 19.10 | 15.45 | 11.60 | 7.70 | 3.75 | 0 |
 >
-> ¿Cuál es el valor de la aceleración? (a) $-1.848$ &nbsp; (b) $-1.686$ &nbsp; (c) $-1.679$ &nbsp; (d) $-1.746$
+> ¿Cuál es el valor de la aceleración? (a) $-0.750$ &nbsp; (b) $-0.770$ &nbsp; (c) $-0.810$ &nbsp; (d) $-0.730$
 
 **Solución.** Como $t = 30$ es el último dato, la única fórmula de tres puntos posible usa $t = 20, 25, 30$ ($x_0 = 20$, $h = 5$):
 
 | $k$ | $x_k$ | $y_k$ |
 | :---: | :---: | :---: |
-| $0$ | $20$ | $53.02$ |
-| $1$ | $25$ | $17.62$ |
+| $0$ | $20$ | $7.70$ |
+| $1$ | $25$ | $3.75$ |
 | $2$ | $30$ | $0$ |
 
 Con $k = \dfrac{30 - 20}{5} = 2$, la fórmula de grado 2 queda
@@ -428,10 +430,12 @@ p_2'(x) = \frac{1}{h}\left[y_1 - y_0 + \frac{2k-1}{2}\left(y_2 - 2y_1 + y_0\righ
 $$
 
 $$
-a(30) \approx \frac{1}{5}\left[17.62 - 53.02 + \frac{3}{2}\left(0 - 2(17.62) + 53.02\right)\right] = -1.746\ \mathrm{m/s^2}.
+a(30) \approx \frac{1}{5}\left[3.75 - 7.70 + \frac{3}{2}\left(0 - 2(3.75) + 7.70\right)\right] = -0.730\ \mathrm{m/s^2}.
 $$
 
-**Resultado.** $a(30) \approx -1.746\ \mathrm{m/s^2}$: **respuesta (d)**. Es la fórmula de diferencias hacia atrás de tres puntos, $\frac{y_0 - 4y_1 + 3y_2}{2h}$.
+**Resultado.** $a(30) \approx -0.730\ \mathrm{m/s^2}$: **respuesta (d)**. Es la fórmula de diferencias hacia atrás de tres puntos, $\frac{y_0 - 4y_1 + 3y_2}{2h}$.
+
+> **Las otras opciones** corresponden a errores frecuentes: (a) es la fórmula de dos puntos hacia atrás, $(0 - 3.75)/5$; (b) y (c) usan un $k$ equivocado: $k = 1$ da la aceleración en $t = 25$ y $k = 0$, la de $t = 20$.
 
 ### Ejercicio 3: primera y segunda derivadas a partir de una tabla
 
@@ -483,7 +487,7 @@ Todas las formas posibles:
 | 3 | $0.4, 0.6, 0.8, 1.0$ | $0.4$ | $1.5$ | $0.1685$ |
 | 3 | $0.6, 0.8, 1.0, 1.2$ | $0.6$ | $0.5$ | $0.1606$ |
 
-**Resultado a).** Las aproximaciones van de $0.161$ a $0.175$. La más confiable es la de grado 3 con $x_0 = 0.4$, porque el punto $x = 0.7$ queda en el centro de los datos: $f'(0.7) \approx 0.168$. Tomando ese valor como referencia, la aproximación de grado 2 ($0.175$) tiene un error de $\lvert 0.168 - 0.175 \rvert = 0.007$.
+**Resultado a).** Las aproximaciones van de $0.1606$ a $0.1750$. La más confiable es la de grado 3 con $x_0 = 0.4$, porque el punto $x = 0.7$ queda en el centro de los datos: $f'(0.7) \approx 0.1685$. Tomando ese valor como referencia, la aproximación de grado 2 ($0.175$) tiene un error de $\lvert 0.1685 - 0.1750 \rvert = 0.0065$.
 
 **b)** Para la segunda derivada con terceras diferencias se necesitan cuatro puntos que contengan a $x = 1.1$; la única opción es $x = 0.6, 0.8, 1.0, 1.2$ ($x_0 = 0.6$, $k = \frac{1.1 - 0.6}{0.2} = 2.5$), con $\Delta^2 y_0 = 0.098$ y $\Delta^3 y_0 = 0.069$:
 
